@@ -1065,33 +1065,31 @@ function applyFontSize() {
 }
 
 const fileDB = [
-    // ---------- 第 1 關：預算階段 (st: 1) ----------
+    // ---------- 第 1 關：預算階段 (st: 1，精確對應 檔案連結261221.xlsx「預算階段」工作表) ----------
     { name: "採購法源、招標方式簽呈(範例)", url: "http://10.13.77.10:5000/sharing/K4iuZHO4G", cat: "公文範例", st: 1, isLaw: false, cond: c => !c.isSmall && c.mode === 'new' },
     { name: "小額採購簽", url: "http://10.13.77.10:5000/sharing/8CTMtc71u", cat: "公文範例", st: 1, isLaw: false, cond: c => c.isSmall && c.mode === 'new' },
     { name: "會計處同意調整容納並新增基金中心", url: "http://10.13.77.10:5000/sharing/31JZ40Wrk", cat: "公文範例", st: 1, isLaw: false, cond: c => c.mode === 'new' },
     { name: "預算籌款簽", url: "http://10.13.77.10:5000/sharing/92LcyZUII", cat: "公文範例", st: 1, isLaw: false, cond: c => c.mode === 'new' },
-    { name: "後續擴充簽陳範本_1", url: "http://10.13.77.10:5000/sharing/MMpFug13Z", cat: "公文範例", st: 1, isLaw: false, cond: c => c.mode === 'ext' },
-    { name: "後續擴充公文", url: "http://10.13.77.10:5000/sharing/jLGKyJpEU", cat: "公文範例", st: 1, isLaw: false, cond: c => c.mode === 'ext' },
-    { name: "契約變更簽", url: "http://10.13.77.10:5000/sharing/o3iLOejaU", cat: "公文範例", st: 1, isLaw: false, cond: c => c.mode === 'mod' },
-    { name: "契約變更公文", url: "http://10.13.77.10:5000/sharing/zLUcnNpIX", cat: "公文範例", st: 1, isLaw: false, cond: c => c.mode === 'mod' },
-    { name: "契約變更前簽認會議 會議紀錄", url: "http://10.13.77.10:5000/sharing/jFATF7zva", cat: "公文範例", st: 1, isLaw: false, cond: c => c.mode === 'mod' },
-    { name: "簽認前確認會議紀錄", url: "http://10.13.77.10:5000/sharing/Pjucbj02U", cat: "公文範例", st: 1, isLaw: false, cond: c => c.mode === 'mod' },
     { name: "施工預算書(含總表、單價明細表等)", url: "http://10.13.77.10:5000/sharing/NumFMIGd6", cat: "相關報表", st: 1, isLaw: false, cond: c => c.isEng && !c.isSmall && c.mode !== 'ext' },
-    { name: "契約變更預算書表", url: "http://10.13.77.10:5000/sharing/m9KfcuSqF", cat: "相關報表", st: 1, isLaw: false, cond: c => c.isEng && c.mode === 'mod' },
     { name: "工程數量計算表", url: "http://10.13.77.10:5000/sharing/fw0d3ugAR", cat: "相關報表", st: 1, isLaw: false, cond: c => c.isEng && !c.isSmall && c.mode !== 'ext' },
     { name: "工程期程進度表範例", url: "http://10.13.77.10:5000/sharing/A0LmsHzmR", cat: "相關報表", st: 1, isLaw: false, cond: c => c.isEng && !c.isSmall && c.mode !== 'ext' },
     { name: "供應材料明細表", url: "http://10.13.77.10:5000/sharing/Tx48KYf5z", cat: "相關報表", st: 1, isLaw: false, cond: c => (c.isEng || c.isMat) && !c.isSmall && c.mode !== 'ext' },
     { name: "進度管控里程碑", url: "http://10.13.77.10:5000/sharing/qo6Gpa7Yz", cat: "相關報表", st: 1, isLaw: false, cond: c => c.isEng && !c.isSmall && c.mode !== 'ext' },
     { name: "現金支出預算明細表", url: "http://10.13.77.10:5000/sharing/sEkIJ6Cqe", cat: "相關報表", st: 1, isLaw: false, cond: c => c.mode === 'new' },
     { name: "預估現金動支預算申請表", url: "http://10.13.77.10:5000/sharing/7nfBCUnMB", cat: "相關報表", st: 1, isLaw: false, cond: c => c.mode === 'new' },
-    { name: "施工說明書(範例)", url: "http://10.13.77.10:5000/sharing/zm3XrtKua", cat: "相關報表", st: 1, isLaw: false, cond: c => c.isEng && !c.isSmall && c.mode === 'new' },
+    // 模式二(後續擴充)與模式三(契約變更)於預算階段專用公文與表單
+    { name: "後續擴充簽陳範本_1", url: "http://10.13.77.10:5000/sharing/MMpFug13Z", cat: "公文範例", st: 1, isLaw: false, cond: c => c.mode === 'ext' },
+    { name: "後續擴充公文", url: "http://10.13.77.10:5000/sharing/jLGKyJpEU", cat: "公文範例", st: 1, isLaw: false, cond: c => c.mode === 'ext' },
+    { name: "契約變更簽", url: "http://10.13.77.10:5000/sharing/o3iLOejaU", cat: "公文範例", st: 1, isLaw: false, cond: c => c.mode === 'mod' },
+    { name: "契約變更公文", url: "http://10.13.77.10:5000/sharing/zLUcnNpIX", cat: "公文範例", st: 1, isLaw: false, cond: c => c.mode === 'mod' },
+    { name: "契約變更前簽認會議 會議紀錄", url: "http://10.13.77.10:5000/sharing/jFATF7zva", cat: "公文範例", st: 1, isLaw: false, cond: c => c.mode === 'mod' },
+    { name: "簽認前確認會議紀錄", url: "http://10.13.77.10:5000/sharing/Pjucbj02U", cat: "公文範例", st: 1, isLaw: false, cond: c => c.mode === 'mod' },
+    { name: "契約變更預算書表", url: "http://10.13.77.10:5000/sharing/m9KfcuSqF", cat: "相關報表", st: 1, isLaw: false, cond: c => c.isEng && c.mode === 'mod' },
     // 預算階段公司內規(左側)
     { name: "權責金額核准一覽表(1140828版本)", url: "http://10.13.77.10:5000/sharing/0jSeigBxO", cat: "公司內規", internalGroup: "gen", st: 1, isLaw: true, cond: c => true },
     { name: "臺灣港務股份有限公司工程處理作業參考手冊(114.2.6版本)", url: "http://10.13.77.10:5000/sharing/oFxC7G9IX", cat: "公司內規", internalGroup: "eng", st: 1, isLaw: true, cond: c => c.isEng },
-    { name: "港埠工程生態檢核注意事項執行參考作業手冊(113)", url: "http://10.13.77.10:5000/sharing/Xbqsztcrs", cat: "公司內規", internalGroup: "eng", st: 1, isLaw: true, cond: c => c.isEng && !c.isSmall },
-    { name: "臺灣港務股份有限公司管線管理注意事項_V1", url: "http://10.13.77.10:5000/sharing/b96po3ECq", cat: "公司內規", internalGroup: "eng", st: 1, isLaw: true, cond: c => c.isEng && !c.isSmall },
 
-    // ---------- 第 2 關：發包階段 (st: 2) ----------
+    // ---------- 第 2 關：發包階段 (st: 2，精確對應 檔案連結261221.xlsx「發包階段」工作表) ----------
     // 公司內規(左側)
     { name: "權責金額核准一覽表(1140828版本)", url: "http://10.13.77.10:5000/sharing/0jSeigBxO", cat: "公司內規", internalGroup: "gen", st: 2, isLaw: true, cond: c => true },
     { name: "承攬廠商違反職業安全衛生管理作業規定與發生職業災害扣罰款事項及標準(113.5.9)", url: "http://10.13.77.10:5000/sharing/2XmQQOHHp", cat: "公司內規", internalGroup: "osh", st: 2, isLaw: true, cond: c => c.isEng && !c.isSmall },
@@ -1116,24 +1114,39 @@ const fileDB = [
     { name: "底價分析表", url: "http://10.13.77.10:5000/sharing/VDxlwzeji", cat: "底價及相關報表", st: 2, isLaw: false, cond: c => !c.isSmall && c.needsFloor },
     { name: "購案市價調查表", url: "http://10.13.77.10:5000/sharing/ZmNHnyopS", cat: "底價及相關報表", st: 2, isLaw: false, cond: c => !c.isSmall && c.needsFloor },
     { name: "簽到單", url: "http://10.13.77.10:5000/sharing/LfDzYqQkN", cat: "底價及相關報表", st: 2, isLaw: false, cond: c => !c.isSmall },
-    // 評選作業表單
+    // 評選作業表單 (僅採評選/審查機制時顯示)
     { name: "評分表V1", url: "http://10.13.77.10:5000/sharing/2ayGnwiD4", cat: "評選作業", st: 2, isLaw: false, cond: c => !c.isSmall && c.isEval },
     { name: "採購評審委員切結書X5", url: "http://10.13.77.10:5000/sharing/CIE06QjmS", cat: "評選作業", st: 2, isLaw: false, cond: c => !c.isSmall && c.isEval },
     { name: "評審總表X2", url: "http://10.13.77.10:5000/sharing/dD76Y6R6h", cat: "評選作業", st: 2, isLaw: false, cond: c => !c.isSmall && c.isEval },
     { name: "評選會議簡報0828(改後)", url: "http://10.13.77.10:5000/sharing/f9zeN2XIM", cat: "評選作業", st: 2, isLaw: false, cond: c => !c.isSmall && c.isEval },
     { name: "評選簽到單X1", url: "http://10.13.77.10:5000/sharing/ENtqpHmI5", cat: "評選作業", st: 2, isLaw: false, cond: c => !c.isSmall && c.isEval },
-    // 招標與契約附件
+    // 招標與契約附件 (完整納入 Excel 發包階段「採購」類別)
     { name: "採購招標文件自我檢核表(109.09定稿版)", url: "http://10.13.77.10:5000/sharing/C7sTt8Qe2", cat: "招標與契約附件", st: 2, isLaw: false, cond: c => !c.isSmall && c.mode === 'new' },
     { name: "電子招標文件清單", url: "http://10.13.77.10:5000/sharing/5LTHxcVrp", cat: "招標與契約附件", st: 2, isLaw: false, cond: c => !c.isSmall && c.mode === 'new' },
+    { name: "施工說明書(範例)", url: "http://10.13.77.10:5000/sharing/zm3XrtKua", cat: "招標與契約附件", st: 2, isLaw: false, cond: c => c.isEng && !c.isSmall && c.mode === 'new' },
     { name: "公共工程施工階段契約約定權責分工表", url: "http://10.13.77.10:5000/sharing/PHDOx4RRN", cat: "招標與契約附件", st: 2, isLaw: false, cond: c => c.isEng && !c.isSmall && c.mode === 'new' },
     { name: "承攬廠商職業安全衛生管理規範(112.10.30)", url: "http://10.13.77.10:5000/sharing/DXmUNImRr", cat: "招標與契約附件", st: 2, isLaw: false, cond: c => c.isEng && !c.isSmall && c.mode === 'new' },
     { name: "承攬廠商違反職業安全衛生管理作業規定與發生職業災害扣罰款事項及標準(113.5.9)", url: "http://10.13.77.10:5000/sharing/8m9CvSikS", cat: "招標與契約附件", st: 2, isLaw: false, cond: c => c.isEng && !c.isSmall && c.mode === 'new' },
     { name: "投標標價清單", url: "http://10.13.77.10:5000/sharing/ZlT18X4Cm", cat: "招標與契約附件", st: 2, isLaw: false, cond: c => !c.isSmall && c.mode === 'new' },
     { name: "招標投標及契約文件", url: "http://10.13.77.10:5000/sharing/tVoomVReJ", cat: "招標與契約附件", st: 2, isLaw: false, cond: c => !c.isSmall && c.mode === 'new' },
     { name: "切結書", url: "http://10.13.77.10:5000/sharing/MRTguA9ZT", cat: "招標與契約附件", st: 2, isLaw: false, cond: c => !c.isSmall && c.mode === 'new' },
-    { name: "契約單價調整協議書", url: "http://10.13.77.10:5000/sharing/kkGp41bue", cat: "招標與契約附件", st: 2, isLaw: false, cond: c => !c.isSmall },
+    { name: "投標廠商授權書", url: "http://10.13.77.10:5000/sharing/IcCD5gTyh", cat: "招標與契約附件", st: 2, isLaw: false, cond: c => !c.isSmall && c.mode !== 'mod' },
+    { name: "查詢「押標金保證金相關資料」同意書", url: "http://10.13.77.10:5000/sharing/FKEI0fyb0", cat: "招標與契約附件", st: 2, isLaw: false, cond: c => !c.isSmall && c.mode === 'new' },
+    { name: "『禁止性侵害暨性騷擾』承諾聲明書", url: "http://10.13.77.10:5000/sharing/QBoUHPEJM", cat: "招標與契約附件", st: 2, isLaw: false, cond: c => !c.isSmall && c.mode === 'new' },
+    { name: "退還押標金申請單", url: "http://10.13.77.10:5000/sharing/xsYF412Vg", cat: "招標與契約附件", st: 2, isLaw: false, cond: c => !c.isSmall && c.mode === 'new' },
+    { name: "公職人員及關係人身分關係揭露表", url: "http://10.13.77.10:5000/sharing/0aqTZFYkO", cat: "招標與契約附件", st: 2, isLaw: false, cond: c => !c.isSmall },
+    { name: "廠商參與政府採購可能涉及之法律責任(契約附件)", url: "http://10.13.77.10:5000/sharing/4si8LHjRd", cat: "招標與契約附件", st: 2, isLaw: false, cond: c => !c.isSmall && c.mode === 'new' },
+    { name: "廠商廉政相關規定告知書_2", url: "http://10.13.77.10:5000/sharing/IKe998l4d", cat: "招標與契約附件", st: 2, isLaw: false, cond: c => !c.isSmall && c.mode === 'new' },
+    { name: "資格規格價格審查登記表", url: "http://10.13.77.10:5000/sharing/7AzOIafUV", cat: "招標與契約附件", st: 2, isLaw: false, cond: c => !c.isSmall },
+    { name: "外標封", url: "http://10.13.77.10:5000/sharing/uRmomsgAe", cat: "招標與契約附件", st: 2, isLaw: false, cond: c => !c.isSmall && c.mode === 'new' },
+    { name: "契約單價調整協議書", url: "http://10.13.77.10:5000/sharing/kkGp41bue", cat: "其他表單", st: 3, isLaw: false, cond: c => !c.isSmall },
+    // 工程圖簽 (招標附空白圖簽，依 Excel 發包階段)
+    { name: "竣工圖內頁圖籤(A1或A3)-2004", url: "http://10.13.77.10:5000/sharing/BmKo8QDJT", cat: "工程圖簽", st: 2, isLaw: false, cond: c => c.isEng && !c.isSmall && c.mode === 'new' },
+    { name: "竣工圖內頁圖籤(A1或A3)(招標用)", url: "http://10.13.77.10:5000/sharing/JGuQgW0O3", cat: "工程圖簽", st: 2, isLaw: false, cond: c => c.isEng && !c.isSmall && c.mode === 'new' },
+    { name: "竣工圖目錄圖籤(A1或A3)-2004", url: "http://10.13.77.10:5000/sharing/Q6xjuXzh0", cat: "工程圖簽", st: 2, isLaw: false, cond: c => c.isEng && !c.isSmall && c.mode === 'new' },
+    { name: "竣工圖目錄圖籤(A1或A3)(招標用)", url: "http://10.13.77.10:5000/sharing/Sb70YIvyw", cat: "工程圖簽", st: 2, isLaw: false, cond: c => c.isEng && !c.isSmall && c.mode === 'new' },
 
-    // ---------- 第 3 關：履約階段 (st: 3) ----------
+    // ---------- 第 3 關：履約階段 (st: 3，精確對應 檔案連結261221.xlsx「履約階段」工作表) ----------
     // 公司內規 - 職安衛類 (internalGroup: 'osh')
     { name: "臺灣港務股份有限公司職業災害處理注意事項", url: "http://10.13.77.10:5000/sharing/ktIXaZkKM", cat: "公司內規(職安)", internalGroup: "osh", st: 3, isLaw: true, cond: c => c.isEng },
     { name: "臺灣港務股份有限公司職災事故調查程序", url: "http://10.13.77.10:5000/sharing/9mVujhYAw", cat: "公司內規(職安)", internalGroup: "osh", st: 3, isLaw: true, cond: c => c.isEng },
@@ -1148,6 +1161,8 @@ const fileDB = [
     { name: "修正「公共工程施工品質管理制度」--工程契約", url: "http://10.13.77.10:5000/sharing/KmZ1q0PHh", cat: "公司內規(工程)", internalGroup: "eng", st: 3, isLaw: true, cond: c => c.isEng },
     { name: "工程查驗作業規定", url: "http://10.13.77.10:5000/sharing/zZ52KCLP1", cat: "公司內規(工程)", internalGroup: "eng", st: 3, isLaw: true, cond: c => c.isEng },
     { name: "材料取樣送驗程序99.10.12", url: "http://10.13.77.10:5000/sharing/SpAaMn8ZG", cat: "公司內規(工程)", internalGroup: "eng", st: 3, isLaw: true, cond: c => c.isEng },
+    { name: "權責金額核准一覽表(1140828版本)", url: "http://10.13.77.10:5000/sharing/0jSeigBxO", cat: "公司內規(工程)", internalGroup: "eng", st: 3, isLaw: true, cond: c => true },
+    { name: "港埠工程生態檢核注意事項執行參考作業手冊(113)", url: "http://10.13.77.10:5000/sharing/Xbqsztcrs", cat: "公司內規(工程)", internalGroup: "eng", st: 3, isLaw: true, cond: c => c.isEng && !c.isSmall },
     { name: "營繕工程作業規定", url: "http://10.13.77.10:5000/sharing/VN1MA5Oxj", cat: "公司內規(工程)", internalGroup: "eng", st: 3, isLaw: true, cond: c => c.isEng },
     { name: "基隆港務分公司工程品質抽查作業要點", url: "http://10.13.77.10:5000/sharing/ZU1ceWVAC", cat: "公司內規(工程)", internalGroup: "eng", st: 3, isLaw: true, cond: c => c.isEng },
     { name: "基隆港務分公司工程稽核小組稽核工作計畫(115.2.6)", url: "http://10.13.77.10:5000/sharing/IRC01suZI", cat: "公司內規(工程)", internalGroup: "eng", st: 3, isLaw: true, cond: c => c.isEng },
@@ -1172,6 +1187,13 @@ const fileDB = [
     { name: "履約爭議擬請成立「採購工作及審查小組」協助處理簽", url: "http://10.13.77.10:5000/sharing/KhYT6WkO9", cat: "公文範例", st: 3, isLaw: false, cond: c => true },
     { name: "履約訴訟委請律師簽", url: "http://10.13.77.10:5000/sharing/1xgHmzWt6", cat: "公文範例", st: 3, isLaw: false, cond: c => true },
     { name: "金質獎派員出席簽", url: "http://10.13.77.10:5000/sharing/4dcUPibGN", cat: "公文範例", st: 3, isLaw: false, cond: c => c.isEng && c.isCheck },
+    // 履約期間辦理契約變更／後續擴充公文 (新案模式於履約階段依條件顯示)
+    { name: "契約變更前簽認會議 會議紀錄", url: "http://10.13.77.10:5000/sharing/jFATF7zva", cat: "公文範例", st: 3, isLaw: false, cond: c => c.mode === 'new' && !c.isSmall },
+    { name: "簽認前確認會議紀錄", url: "http://10.13.77.10:5000/sharing/Pjucbj02U", cat: "公文範例", st: 3, isLaw: false, cond: c => c.mode === 'new' && !c.isSmall },
+    { name: "契約變更簽", url: "http://10.13.77.10:5000/sharing/o3iLOejaU", cat: "公文範例", st: 3, isLaw: false, cond: c => c.mode === 'new' && !c.isSmall },
+    { name: "契約變更公文", url: "http://10.13.77.10:5000/sharing/zLUcnNpIX", cat: "公文範例", st: 3, isLaw: false, cond: c => c.mode === 'new' && !c.isSmall },
+    { name: "後續擴充簽陳範本_1", url: "http://10.13.77.10:5000/sharing/MMpFug13Z", cat: "公文範例", st: 3, isLaw: false, cond: c => c.mode === 'new' && c.hasExt },
+    { name: "後續擴充公文", url: "http://10.13.77.10:5000/sharing/jLGKyJpEU", cat: "公文範例", st: 3, isLaw: false, cond: c => c.mode === 'new' && c.hasExt },
     // 相關報表(職業安全衛生)
     { name: "職安三書(承諾書、面談紀錄、危害因素告知單)", url: "http://10.13.77.10:5000/sharing/uzoCYXON9", cat: "相關報表(職業安全衛生)", st: 3, isLaw: false, cond: c => c.isEng },
     { name: "可能危害類型所採取防災措施", url: "http://10.13.77.10:5000/sharing/W0U4gOUki", cat: "相關報表(職業安全衛生)", st: 3, isLaw: false, cond: c => c.isEng },
@@ -1195,35 +1217,36 @@ const fileDB = [
     { name: "品管人員登錄表", url: "http://10.13.77.10:5000/sharing/YaTs1vu2w", cat: "相關報表(工程)", st: 3, isLaw: false, cond: c => c.isEng && !c.isSmall },
     { name: "施工查證紀錄表", url: "http://10.13.77.10:5000/sharing/LYiYOel0M", cat: "相關報表(工程)", st: 3, isLaw: false, cond: c => c.isEng },
     { name: "安全衛生訪查表", url: "http://10.13.77.10:5000/sharing/bxNeADD2E", cat: "相關報表(工程)", st: 3, isLaw: false, cond: c => c.isEng },
-    { name: "分段查驗報告", url: "http://10.13.77.10:5000/sharing/QUeEupOgG", cat: "相關報表(工程)", st: 3, isLaw: false, cond: c => c.isEng },
-    { name: "工程分段查驗申請單", url: "http://10.13.77.10:5000/sharing/LTHllPCDn", cat: "相關報表(工程)", st: 3, isLaw: false, cond: c => c.isEng },
-    { name: "工程估驗計價表及明細表", url: "http://10.13.77.10:5000/sharing/nop5hck3E", cat: "相關報表(工程)", st: 3, isLaw: false, cond: c => c.isEng },
-    { name: "工程施工執行情形資料表", url: "http://10.13.77.10:5000/sharing/gd1hja4pG", cat: "相關報表(工程)", st: 3, isLaw: false, cond: c => c.isEng },
-    { name: "總公司工程督導(稽核)重點事項自檢表(115年6月版)", url: "http://10.13.77.10:5000/sharing/RKUDMIqdJ", cat: "相關報表(工程)", st: 3, isLaw: false, cond: c => c.isEng },
+    { name: "分段查驗報告", url: "http://10.13.77.10:5000/sharing/QUeEupOgG", cat: "相關報表(工程)", st: 3, isLaw: false, cond: c => c.isEng && !c.isSmall },
+    { name: "工程分段查驗申請單", url: "http://10.13.77.10:5000/sharing/LTHllPCDn", cat: "相關報表(工程)", st: 3, isLaw: false, cond: c => c.isEng && !c.isSmall },
+    { name: "契約變更預算書表", url: "http://10.13.77.10:5000/sharing/m9KfcuSqF", cat: "相關報表(工程)", st: 3, isLaw: false, cond: c => c.isEng && c.mode === 'new' && !c.isSmall },
+    { name: "工程估驗計價表及明細表", url: "http://10.13.77.10:5000/sharing/nop5hck3E", cat: "相關報表(工程)", st: 3, isLaw: false, cond: c => c.isEng && !c.isSmall },
+    { name: "工程施工執行情形資料表", url: "http://10.13.77.10:5000/sharing/gd1hja4pG", cat: "相關報表(工程)", st: 3, isLaw: false, cond: c => c.isEng && !c.isSmall },
+    { name: "總公司工程督導(稽核)重點事項自檢表(115年6月版)", url: "http://10.13.77.10:5000/sharing/RKUDMIqdJ", cat: "相關報表(工程)", st: 3, isLaw: false, cond: c => c.isEng && !c.isSmall },
     { name: "交通部施工查核重點事項自檢表(115年6月版)", url: "http://10.13.77.10:5000/sharing/RxpjoArKp", cat: "相關報表(工程)", st: 3, isLaw: false, cond: c => c.isEng && c.isCheck },
-    { name: "工程查核改善對策及結果表", url: "http://10.13.77.10:5000/sharing/o5EexyO3g", cat: "相關報表(工程)", st: 3, isLaw: false, cond: c => c.isEng },
+    { name: "工程查核改善對策及結果表", url: "http://10.13.77.10:5000/sharing/o5EexyO3g", cat: "相關報表(工程)", st: 3, isLaw: false, cond: c => c.isEng && !c.isSmall },
     { name: "缺失改善照片說明表", url: "http://10.13.77.10:5000/sharing/8QNZZVbW8", cat: "相關報表(工程)", st: 3, isLaw: false, cond: c => c.isEng },
-    { name: "港埠工程生態檢核自評表", url: "http://10.13.77.10:5000/sharing/TPTRF8rSj", cat: "相關報表(工程)", st: 3, isLaw: false, cond: c => c.isEng },
-    { name: "汛期工地防災減災自主檢查表", url: "http://10.13.77.10:5000/sharing/1TF32cpVy", cat: "相關報表(工程)", st: 3, isLaw: false, cond: c => c.isEng },
-    { name: "營造綜合保險審查表(103.04.18)", url: "http://10.13.77.10:5000/sharing/KdY61IuoD", cat: "相關報表(工程)", st: 3, isLaw: false, cond: c => c.isEng },
-    { name: "專業責任保險審查表", url: "http://10.13.77.10:5000/sharing/ULLugGfse", cat: "相關報表(工程)", st: 3, isLaw: false, cond: c => c.type === 'srv_tech' },
-    { name: "監造計畫書審查表", url: "http://10.13.77.10:5000/sharing/nFOqEMP0h", cat: "相關報表(工程)", st: 3, isLaw: false, cond: c => c.isEng },
-    { name: "基隆港區東16號碼頭監造計畫-7版-1221", url: "http://10.13.77.10:5000/sharing/VbZnrBnOh", cat: "相關報表(工程)", st: 3, isLaw: false, cond: c => c.isEng },
-    { name: "監造計畫製作綱要", url: "http://10.13.77.10:5000/sharing/jurGJ32xY", cat: "相關報表(工程)", st: 3, isLaw: false, cond: c => c.isEng },
-    { name: "監造計畫(指導)_10906", url: "http://10.13.77.10:5000/sharing/qeMEIe57G", cat: "相關報表(工程)", st: 3, isLaw: false, cond: c => c.isEng },
-    { name: "範本-108年監造計畫期末習作格式", url: "http://10.13.77.10:5000/sharing/bIAJBWw82", cat: "相關報表(工程)", st: 3, isLaw: false, cond: c => c.isEng },
-    { name: "整體施工計畫書審查表", url: "http://10.13.77.10:5000/sharing/HCMVfVA0z", cat: "相關報表(工程)", st: 3, isLaw: false, cond: c => c.isEng },
-    { name: "整體品質計畫書審查表", url: "http://10.13.77.10:5000/sharing/oxQ2LDFtG", cat: "相關報表(工程)", st: 3, isLaw: false, cond: c => c.isEng },
-    { name: "品質計畫(指導)_10906", url: "http://10.13.77.10:5000/sharing/Wk0oqNjPF", cat: "相關報表(工程)", st: 3, isLaw: false, cond: c => c.isEng },
-    { name: "安全衛生管理計畫書審查表", url: "http://10.13.77.10:5000/sharing/8rw4ofg0K", cat: "相關報表(工程)", st: 3, isLaw: false, cond: c => c.isEng },
-    { name: "材料設備送審管制總表", url: "http://10.13.77.10:5000/sharing/Cla0Ky3k3", cat: "相關報表(工程)", st: 3, isLaw: false, cond: c => c.isEng },
-    { name: "基隆市營建工程空氣污染防制費結算暨工程規模異動申報表", url: "http://10.13.77.10:5000/sharing/ABVFJNsW9", cat: "相關報表(工程)", st: 3, isLaw: false, cond: c => c.isEng },
-    { name: "空氣污染防制費專用完工證明書", url: "http://10.13.77.10:5000/sharing/JKwKclXiQ", cat: "相關報表(工程)", st: 3, isLaw: false, cond: c => c.isEng },
+    { name: "港埠工程生態檢核自評表", url: "http://10.13.77.10:5000/sharing/TPTRF8rSj", cat: "相關報表(工程)", st: 3, isLaw: false, cond: c => c.isEng && !c.isSmall },
+    { name: "汛期工地防災減災自主檢查表", url: "http://10.13.77.10:5000/sharing/1TF32cpVy", cat: "相關報表(工程)", st: 3, isLaw: false, cond: c => c.isEng && !c.isSmall },
+    { name: "營造綜合保險審查表(103.04.18)", url: "http://10.13.77.10:5000/sharing/KdY61IuoD", cat: "相關報表(工程)", st: 3, isLaw: false, cond: c => c.isEng && !c.isSmall },
+    { name: "專業責任保險審查表", url: "http://10.13.77.10:5000/sharing/ULLugGfse", cat: "相關報表(工程)", st: 3, isLaw: false, cond: c => c.type === 'srv_tech' && !c.isSmall },
+    { name: "監造計畫書審查表", url: "http://10.13.77.10:5000/sharing/nFOqEMP0h", cat: "相關報表(工程)", st: 3, isLaw: false, cond: c => c.isEng && !c.isSmall },
+    { name: "基隆港區東16號碼頭監造計畫-7版-1221", url: "http://10.13.77.10:5000/sharing/VbZnrBnOh", cat: "相關報表(工程)", st: 3, isLaw: false, cond: c => c.isEng && !c.isSmall },
+    { name: "監造計畫製作綱要", url: "http://10.13.77.10:5000/sharing/jurGJ32xY", cat: "相關報表(工程)", st: 3, isLaw: false, cond: c => c.isEng && !c.isSmall },
+    { name: "監造計畫(指導)_10906", url: "http://10.13.77.10:5000/sharing/qeMEIe57G", cat: "相關報表(工程)", st: 3, isLaw: false, cond: c => c.isEng && !c.isSmall },
+    { name: "範本-108年監造計畫期末習作格式", url: "http://10.13.77.10:5000/sharing/bIAJBWw82", cat: "相關報表(工程)", st: 3, isLaw: false, cond: c => c.isEng && !c.isSmall },
+    { name: "整體施工計畫書審查表", url: "http://10.13.77.10:5000/sharing/HCMVfVA0z", cat: "相關報表(工程)", st: 3, isLaw: false, cond: c => c.isEng && !c.isSmall },
+    { name: "整體品質計畫書審查表", url: "http://10.13.77.10:5000/sharing/oxQ2LDFtG", cat: "相關報表(工程)", st: 3, isLaw: false, cond: c => c.isEng && !c.isSmall },
+    { name: "品質計畫(指導)_10906", url: "http://10.13.77.10:5000/sharing/Wk0oqNjPF", cat: "相關報表(工程)", st: 3, isLaw: false, cond: c => c.isEng && !c.isSmall },
+    { name: "安全衛生管理計畫書審查表", url: "http://10.13.77.10:5000/sharing/8rw4ofg0K", cat: "相關報表(工程)", st: 3, isLaw: false, cond: c => c.isEng && !c.isSmall },
+    { name: "材料設備送審管制總表", url: "http://10.13.77.10:5000/sharing/Cla0Ky3k3", cat: "相關報表(工程)", st: 3, isLaw: false, cond: c => c.isEng && !c.isSmall },
+    { name: "基隆市營建工程空氣污染防制費結算暨工程規模異動申報表", url: "http://10.13.77.10:5000/sharing/ABVFJNsW9", cat: "相關報表(工程)", st: 3, isLaw: false, cond: c => c.isEng && !c.isSmall },
+    { name: "空氣污染防制費專用完工證明書", url: "http://10.13.77.10:5000/sharing/JKwKclXiQ", cat: "相關報表(工程)", st: 3, isLaw: false, cond: c => c.isEng && !c.isSmall },
     { name: "通行證延辦茲證明", url: "http://10.13.77.10:5000/sharing/P9X9DKiS4", cat: "其他表單", st: 3, isLaw: false, cond: c => c.isEng },
     { name: "蓋用印信申請單", url: "http://10.13.77.10:5000/sharing/pZ1hRsIlV", cat: "其他表單", st: 3, isLaw: false, cond: c => !c.isSmall },
     { name: "會勘簽到單(通用)", url: "http://10.13.77.10:5000/sharing/B5KLkTqnu", cat: "其他表單", st: 3, isLaw: false, cond: c => true },
 
-    // ---------- 第 4 關：驗收階段 (st: 4，含決算與入財產) ----------
+    // ---------- 第 4 關：驗收階段 (st: 4，精確對應 檔案連結261221.xlsx「驗收階段」與「決算及入財產階段」) ----------
     // 公司內規(左側)
     { name: "權責金額核准一覽表(1140828版本)", url: "http://10.13.77.10:5000/sharing/0jSeigBxO", cat: "公司內規", internalGroup: "gen", st: 4, isLaw: true, cond: c => true },
     { name: "臺灣港務股份有限公司工程處理作業參考手冊(114.2.6版本)", url: "http://10.13.77.10:5000/sharing/oFxC7G9IX", cat: "公司內規", internalGroup: "eng", st: 4, isLaw: true, cond: c => c.isEng },
@@ -1233,8 +1256,8 @@ const fileDB = [
     { name: "延後決算簽", url: "http://10.13.77.10:5000/sharing/vhkDDQC74", cat: "公文範例", st: 4, isLaw: false, cond: c => !c.isSmall },
     { name: "同意解除保證金函文", url: "http://10.13.77.10:5000/sharing/KU6j0nh9x", cat: "公文範例", st: 4, isLaw: false, cond: c => !c.isSmall },
     { name: "退還履約保證金簽", url: "http://10.13.77.10:5000/sharing/yeSeJFqCa", cat: "公文範例", st: 4, isLaw: false, cond: c => !c.isSmall },
-    { name: "竣工確認紀錄(1份)", url: "http://10.13.77.10:5000/sharing/yuRovjez4", cat: "相關報表", st: 4, isLaw: false, cond: c => c.isEng },
-    { name: "竣工報告(1式5份)", url: "http://10.13.77.10:5000/sharing/bpHWbcU0X", cat: "相關報表", st: 4, isLaw: false, cond: c => c.isEng },
+    { name: "竣工確認紀錄(1份)", url: "http://10.13.77.10:5000/sharing/yuRovjez4", cat: "相關報表", st: 4, isLaw: false, cond: c => c.isEng && !c.isSmall },
+    { name: "竣工報告(1式5份)", url: "http://10.13.77.10:5000/sharing/bpHWbcU0X", cat: "相關報表", st: 4, isLaw: false, cond: c => c.isEng && !c.isSmall },
     { name: "驗收通知單(1份)", url: "http://10.13.77.10:5000/sharing/2eyFWaQKy", cat: "相關報表", st: 4, isLaw: false, cond: c => !c.isSmall },
     { name: "驗收(初驗)紀錄(1份)", url: "http://10.13.77.10:5000/sharing/AVt58ynTj", cat: "相關報表", st: 4, isLaw: false, cond: c => !c.isSmall },
     { name: "結算驗收證明書(1式5份)", url: "http://10.13.77.10:5000/sharing/ahbMJWZGh", cat: "相關報表", st: 4, isLaw: false, cond: c => !c.isSmall },
@@ -1243,10 +1266,8 @@ const fileDB = [
     { name: "工程履約或保固保證金發還通知單(1份)", url: "http://10.13.77.10:5000/sharing/5FA2zoTjQ", cat: "相關報表", st: 4, isLaw: false, cond: c => !c.isSmall },
     { name: "零星工程完工回報單 (維)", url: "http://10.13.77.10:5000/sharing/95qyXxkM9", cat: "相關報表", st: 4, isLaw: false, cond: c => c.isSmall && c.isEng },
     { name: "零星工程派驗單", url: "http://10.13.77.10:5000/sharing/KMwRYteBW", cat: "相關報表", st: 4, isLaw: false, cond: c => c.isSmall && c.isEng },
-    { name: "竣工圖內頁圖籤(A1或A3)", url: "http://10.13.77.10:5000/sharing/JGuQgW0O3", cat: "工程圖簽", st: 4, isLaw: false, cond: c => c.isEng },
-    { name: "竣工圖內頁圖籤(A1或A3)-2004", url: "http://10.13.77.10:5000/sharing/BmKo8QDJT", cat: "工程圖簽", st: 4, isLaw: false, cond: c => c.isEng },
-    { name: "竣工圖目錄圖籤(A1或A3)", url: "http://10.13.77.10:5000/sharing/Sb70YIvyw", cat: "工程圖簽", st: 4, isLaw: false, cond: c => c.isEng },
-    { name: "竣工圖目錄圖籤(A1或A3)-2004", url: "http://10.13.77.10:5000/sharing/Q6xjuXzh0", cat: "工程圖簽", st: 4, isLaw: false, cond: c => c.isEng }
+    { name: "竣工圖內頁圖籤(A1或A3)", url: "http://10.13.77.10:5000/sharing/MVzJDwhXu", cat: "工程圖簽", st: 4, isLaw: false, cond: c => c.isEng && !c.isSmall },
+    { name: "竣工圖目錄圖籤(A1或A3)", url: "http://10.13.77.10:5000/sharing/Y26CBc71G", cat: "工程圖簽", st: 4, isLaw: false, cond: c => c.isEng && !c.isSmall }
 ];
 
 function findFileUrl(fileName) {
@@ -1475,6 +1496,7 @@ function getContext() {
 
     const isEval = isHetero || (currentMode === 'new' && type === 'srv_tech' && totalAmt >= 1500000);
 
+    const hasExt = currentMode === 'new' && parseNum(document.getElementById('procExtBudget').value) > 0;
     return {
         mode: currentMode, type,
         isEng: type === 'eng',
@@ -1483,6 +1505,7 @@ function getContext() {
         isCheck: scaleObj.isCheckLevel,
         isHuge: scaleObj.isHuge,
         isEval,
+        hasExt,
         needsReview,
         needsFloor
     };
@@ -1689,22 +1712,16 @@ function buildNewProcurementQuest() {
     }
 
     let chk1 = [
-        { text: "確認法定預算額度（不敷時依規定完成調整容納程序），並於工程資訊管理系統分配各月可用預算（手冊第6、16點）", docs: ["會計處同意調整容納並新增基金中心", "預算籌款簽", "現金支出預算明細表", "預估現金動支預算申請表"] },
-        { text: "實地勘測、進行地下管線查詢（手冊第18點）及辦理生態檢核自評（手冊第9點）", docs: isEng ? ["港埠工程生態檢核自評表"] : [] }
+        { text: "確認法定預算額度（不敷時依規定完成調整容納程序），並於工程資訊管理系統分配各月可用預算（手冊第6、16點）", docs: ["會計處同意調整容納並新增基金中心", "預算籌款簽", "現金支出預算明細表", "預估現金動支預算申請表"] }
     ];
     if (isEng) {
-        chk1.push({ text: "以 PCCES 軟體編製施工預算書（編碼正確率≧45%、綱要正確率≧75%）、數量計算書、施工圖說及施工規範（手冊第20、26點）", docs: ["施工預算書(含總表、單價明細表等)", "工程數量計算表", "工程期程進度表範例", "進度管控里程碑", "施工說明書(範例)"] });
-        chk1.push({ text: "納入「交通、安衛、環保施工說明書」與職安衛扣款標準，並量化編列安全衛生費用（手冊第23點）", docs: ["交通、安衛、環保施工說明書"] });
-        chk1.push({ text: "檢討自動化及預鑄化規劃設計可行性（除浚挖工程外，評選案占比5%~20%）（手冊第20之一點）" });
-        chk1.push({ text: "審查技術規格無綁標（必要時註明「或同等品」）並取得設計廠商無綁標切結書（手冊第24點）" });
-        if (totalProcAmount >= 1500000) {
-            chk1.push({ text: "於招標前完成檢討「公共工程開工管制條件機關應辦事項檢核表」（第三級以上工程，手冊第19點）" });
-        }
+        chk1.push({ text: "以 PCCES 軟體編製施工預算書（編碼正確率≧45%、綱要正確率≧75%）、工程數量計算表、供應材料明細表、工程期程進度表及進度管控里程碑（手冊第20、26、27點）", docs: ["施工預算書(含總表、單價明細表等)", "工程數量計算表", "供應材料明細表", "工程期程進度表範例", "進度管控里程碑"] });
+        chk1.push({ text: "量化編列安全衛生管理及設備、交通維持、環境污染防治費及專項提列工程管理費、空污費等預算項目（手冊第4、23、27點）" });
         if (scaleObj.engGradeNum === 1) {
-            chk1.push({ text: "第一級工程：施工預算書訂定工程預付款額度，並於招標文件規範開工前提報「先期施工計畫」（手冊第21、28點）" });
+            chk1.push({ text: "第一級工程：於施工預算書內訂定工程預付款額度（手冊第28點）" });
         }
     } else {
-        chk1.push({ text: "編製工作預算書、需求說明書、詳細價目表及單價分析表（手冊第26、87點）", docs: ["現金支出預算明細表"] });
+        chk1.push({ text: "編製工作預算書、詳細價目表及單價分析表（手冊第26、87點）", docs: ["現金支出預算明細表"] });
     }
     if (scaleObj.isHuge) {
         chk1.unshift({ text: isEng ? "巨額工程（2億元以上）：依法成立「採購工作及審查小組」（採購法第11條之1、手冊第33點）" : "巨額採購：視需要成立「採購工作及審查小組」（採購法第11條之1）" });
@@ -1719,7 +1736,7 @@ function buildNewProcurementQuest() {
     }
     chk2.push({
         text: "訂定投標須知中涉及工程設計需求、廠商資格（營造業等級造價限額）及權責分工表，填具「採購案件移辦單」移採購單位辦理招標（手冊第37、39、40點）",
-        docs: isEng ? ["採購招標文件自我檢核表(109.09定稿版)", "電子招標文件清單", "公共工程施工階段契約約定權責分工表", "招標投標及契約文件", "切結書"] : ["採購招標文件自我檢核表(109.09定稿版)", "電子招標文件清單", "招標投標及契約文件", "切結書"]
+        docs: isEng ? ["採購招標文件自我檢核表(109.09定稿版)", "電子招標文件清單", "施工說明書(範例)", "公共工程施工階段契約約定權責分工表", "招標投標及契約文件", "切結書"] : ["採購招標文件自我檢核表(109.09定稿版)", "電子招標文件清單", "招標投標及契約文件", "切結書"]
     });
     if (isHetero || type === 'srv_tech') {
         chk2.push({ text: "評選／審查案件：擬定評選須知與評分表（密件），簽報評選委員建議名單並成立工作小組研擬初審意見書", docs: ["評分表V1", "採購評審委員切結書X5", "評審總表X2", "評選會議簡報0828(改後)"] });
@@ -1730,15 +1747,10 @@ function buildNewProcurementQuest() {
             docs: auth.needReview ? ["底價審議會議資料", "底價審議會議資料報告(預估金額及分析)", "底價單及底價封套", "底價分析表", "購案市價調查表"] : ["底價單及底價封套", "底價分析表", "購案市價調查表"]
         });
     }
-    if (isEng) {
-        chk2.push({ text: "決標前完成「監造計畫」核定（自辦或委外監造均適用），俾決標後函送施工廠商參據（手冊第20、48、54點）", docs: ["監造計畫書審查表", "監造計畫製作綱要"] });
-        chk2.push({ text: "決標後辦理契約單價調整（安全衛生、空污及噪音防制費不得調低於底價），二級以上工程上傳調價後 PCCES 檔至工程資訊管理系統（手冊第47、93點）", docs: ["契約單價調整協議書"] });
-    } else {
-        chk2.push({ text: "決標後配合辦理契約書校對、契約單價調整及分送相關單位（手冊第45、47點）", docs: ["契約單價調整協議書"] });
-    }
-
     let chk3 = [];
     if (isEng) {
+        chk3.push({ text: "決標後辦理契約單價調整（安全衛生、空污及噪音防制費不得調低於底價），二級以上工程上傳調價後 PCCES 檔至工程資訊管理系統（手冊第47、93點）", docs: ["契約單價調整協議書"] });
+        chk3.push({ text: "辦理「監造計畫」核定（自辦或委外監造均適用）並函送施工廠商參據（手冊第20、48、54點）", docs: ["監造計畫書審查表", "監造計畫製作綱要", "監造計畫(指導)_10906"] });
         chk3.push({ text: "決標後通知監造單位展開監造工作（副知施工廠商），並至公司「工程資訊管理系統」及工程會「標案管理系統」成立標案資訊（手冊第48、58點）", docs: ["通知承攬廠商監造作業單位", "監造單位現場人員登錄表", "品管人員登錄表"] });
         chk3.push({ text: "開工前辦理：廠商函報開工、開工前協調會、地下管線會勘、職安會談（職安三書）、專任工程人員及工地主任切結書（切結書3、4）、繳交空污費、工程告示牌張貼全民督工 QR Code（手冊第48、49、53、57點）", docs: ["開工報告", "函請廠商開工前辦理相關事宜函", "施工前協調說明會_會議記錄格式", "職安三書(承諾書、面談紀錄、危害因素告知單)", "切結書", "基隆市營建工程空氣污染防制費結算暨工程規模異動申報表"] });
         chk3.push({ text: "審查核定廠商提送之施工計畫（一級工程含先期施工計畫）、品質計畫、安衛計畫、交維計畫、餘土／逕流廢水計畫及工程保險單（手冊第48、52、54點）", docs: ["整體施工計畫書審查表", "整體品質計畫書審查表", "安全衛生管理計畫書審查表", "營造綜合保險審查表(103.04.18)", "保險便簽範例"] });
@@ -1747,6 +1759,7 @@ function buildNewProcurementQuest() {
         chk3.push({ text: "若有工程廢料載離原地，記錄日期、種類、數量、車號及收受機構並保留3年；變賣所得依規定繳款開立發票（手冊第67、69點）" });
         chk3.push({ text: "如有變更設計，應於竣工前召開專案檢討會議並完成變更設計預算書陳核，同步檢視保險與履約保證金額度及期限（手冊第60、65、70點）", docs: ["契約變更前簽認會議 會議紀錄", "契約變更預算書表", "契約變更簽"] });
     } else {
+        chk3.push({ text: "決標後配合辦理契約書校對、契約單價調整及分送相關單位（手冊第45、47點）", docs: ["契約單價調整協議書"] });
         chk3.push({ text: "督導得標廠商依契約期程繳交工作計畫書、專業責任保險單（技術服務適用）及各期成果報告", docs: type === 'srv_tech' ? ["專業責任保險審查表", "保險便簽範例"] : ["保險便簽範例"] });
         chk3.push({ text: "定期召開工作協調會議、審查各期成果並於15日內完成階段估驗審核與付款（手冊第84點）", docs: ["估驗公文", "會勘簽到單"] });
         chk3.push({ text: "如涉履約爭議，依多元爭議處理機制辦理（成立採購工作及審查小組、調解、爭議處理小組等）（手冊第90、91點）", docs: ["履約爭議擬請成立「採購工作及審查小組」協助處理簽"] });
@@ -1803,8 +1816,8 @@ function buildNewProcurementQuest() {
 
     questStages = [
         {
-            title: "第 1 關：預算階段（規劃設計與預算書陳核）",
-            desc: `工程人員辦理現況勘測、管線查詢、設計圖說與施工／工作預算書編製（本次預算 $${formatNum(budget)} 元，全案採購金額 $${formatNum(totalProcAmount)} 元），經會計處審核後陳報權責主管核定。`,
+            title: "第 1 關：預算階段（預算書陳核）",
+            desc: `工程人員確認法定預算額度、編製施工／工作預算書及相關預算表單（本次預算 $${formatNum(budget)} 元，全案採購金額 $${formatNum(totalProcAmount)} 元），經會計處審核後陳報權責主管核定。`,
             roleLabel: "招標文件及預算核定人 (1140828一覽表，依採購金額認定)",
             rolePerson: auth.authPlan,
             authSubNote: isEng
@@ -1817,24 +1830,24 @@ function buildNewProcurementQuest() {
             checklist: chk1
         },
         {
-            title: "第 2 關：發包階段（公開閱覽、移辦招標與底價／評選配合）",
-            desc: `刪除純採購開標行政程序，本關聚焦工程人員於發包階段應辦事項：招標文件技術需求／公開閱覽意見研議、移辦單移送、預估底價分析、評選工作小組初審，以及決標後契約單價調整與調價後 PCCES 檔上傳。`,
+            title: "第 2 關：發包階段（決標前：公開閱覽、移辦招標與底價／評選配合）",
+            desc: `本關涵蓋【決標前】工程人員應辦事項：招標文件技術需求／公開閱覽意見研議、移辦單移送、預估底價分析及評選工作小組初審（決標後作業移至第 3 關）。`,
             roleLabel: "底價核定人 / 評選結果核定 (1140828一覽表)",
             rolePerson: (isHetero && (heteroStrategy === 'quasi_most_adv' || heteroStrategy === 'most_adv'))
                 ? `原則不訂底價｜評選結果核定：${auth.authReview}`
                 : `底價核定(依預算)：${auth.authFloor}${isHetero ? ` ｜ 審查結果核定：${auth.authReview}` : ''}`,
             authSubNote: `底價核定以「預算金額 ($${formatNum(budget)})」為認定標準；評選/審查結果核定以「採購金額 ($${formatNum(totalProcAmount)})」為認定標準。`,
-            notice: auth.needReview ? `需召開底價審議小組（召集人：${auth.authFloorLeader}）；決標後安衛、空污及噪音防制費不得調低於底價（手冊第47點）。` : "決標後二級以上工程應上傳調價後 PCCES 檔至工程資訊管理系統（手冊第93點）。",
+            notice: auth.needReview ? `需召開底價審議小組（召集人：${auth.authFloorLeader}），核定之底價應嚴予守密（手冊第41、42點）。` : "免召開底價審議小組，底價應於開標前核定並嚴予守密（手冊第41、42點）。",
             laws: laws2,
             checklist: chk2
         },
         {
-            title: "第 3 關：履約階段（開工準備、施工品管查證與計價變更）",
-            desc: `辦理開工前協調會與職安會談、審查各項施工與品質計畫書、落實每週至少1次施工品質查證、按日填報監造報表／施工日誌、每月定期系統填報及估驗計價（手冊陸、柒、捌章）。`,
+            title: "第 3 關：履約階段（決標後：契約調價、監造計畫、開工準備與施工品管）",
+            desc: `本關涵蓋【決標後】履約作業：辦理契約單價調整與調價後 PCCES 檔上傳、監造計畫核定、開工前協調會與職安會談、審查各項施工與品質計畫書、每週至少1次施工品質查證、按日填報監造報表／施工日誌及估驗計價（手冊伍、陸、柒、捌章）。`,
             roleLabel: "分段查驗核派 / 請款核定主管 (1140828一覽表)",
             rolePerson: `分段查驗核派：${auth.authAccept} ｜ 請款核定：請購單位處長`,
             authSubNote: "說明第6點：請款作業由請購單位之一級主管（處長）層級核定。",
-            notice: "第三級以上工程每月5日前填報工程會標案系統、每月10日前填報公司工程資訊管理系統；變更設計須於竣工前完成預算書陳核（手冊第58、70點）。",
+            notice: "決標後安衛、空污及噪音防制費不得調低於底價，二級以上工程應上傳調價後 PCCES 檔（手冊第47、93點）；第三級以上工程每月5日(工程會)／10日(公司)定期填報（手冊第58點）。",
             laws: laws3,
             checklist: chk3
         },
@@ -1901,8 +1914,8 @@ function buildExtensionQuest() {
             ]
         },
         {
-            title: "第 2 關：發包階段（底價研提與擴充協議書簽署）",
-            desc: isFixRate ? "依原契約單價／固定費率擴充免另訂底價，配合採購單位辦理議價程序並簽署後續擴充協議書。" : `針對本次擴充預算 $${formatNum(actualAmt)} 元提出預估底價及分析陳報核定，配合議價決標後簽署協議書。`,
+            title: "第 2 關：發包階段（決標前：底價研提與議價配合）",
+            desc: isFixRate ? "【決標前作業】：依原契約單價／固定費率擴充免另訂底價，配合採購單位辦理議價程序（決標後簽約與履約移至第 3 關）。" : `【決標前作業】：針對本次擴充預算 $${formatNum(actualAmt)} 元提出預估底價及分析陳報核定，配合採購單位辦理議價（決標後作業移至第 3 關）。`,
             roleLabel: "底價核定人 (1140828一覽表)",
             rolePerson: isFixRate ? "免訂底價 (依原單價)" : auth.authFloor,
             authSubNote: isFixRate ? "免召開底價審議小組。" : (auth.needReview ? `需召開底價審議小組（召集人：${auth.authFloorLeader}）。` : "免召開底價審議小組。"),
@@ -1912,13 +1925,12 @@ function buildExtensionQuest() {
                 { name: "政府採購法施行細則第54條 (限制性招標底價訂定)", url: "#" }
             ],
             checklist: [
-                { text: "確認計價方式（原單價或另訂單價）並備妥預估底價單（需訂底價者）", docs: isFixRate ? [] : ["底價單及底價封套", "底價分析表", "購案市價調查表"] },
-                { text: "議價決標後辦理後續擴充協議書簽署及確認保證金／保險額度與效期", docs: ["契約單價調整協議書"] }
+                { text: "確認計價方式（原單價或另訂單價）並備妥預估底價單陳核（需訂底價者），配合議價作業", docs: isFixRate ? [] : ["底價單及底價封套", "底價分析表", "購案市價調查表"] }
             ]
         },
         {
-            title: "第 3 關：履約階段（擴充工項施工品管與計價）",
-            desc: `依後續擴充協議書督導廠商執行履約、辦理品質查證、監造報表／施工日誌填報、系統進度更新及估驗計價。`,
+            title: "第 3 關：履約階段（決標後：擴充協議書簽署與施工品管）",
+            desc: `【決標後作業】：辦理後續擴充協議書簽署、核對保證金與保險效期，並督導廠商執行履約、辦理品質查證、監造報表／施工日誌填報、系統進度更新及估驗計價。`,
             roleLabel: "分段查驗核派 / 請款核定主管 (1140828一覽表)",
             rolePerson: `分段查驗：${auth.authAccept} ｜ 請款核定：請購單位處長`,
             authSubNote: "請款作業由請購單位一級主管（處長）核定。",
@@ -1928,6 +1940,7 @@ function buildExtensionQuest() {
                 { name: "政府採購法第70條 (工程品質管制)", url: "#" }
             ],
             checklist: [
+                { text: "議價決標後辦理後續擴充協議書簽署及確認保證金／保險額度與效期", docs: ["契約單價調整協議書"] },
                 { text: "落實擴充工項進度管控、現場品質查證及工安督導", docs: type === 'eng' ? ["施工查證紀錄表", "安全衛生訪查表"] : [] },
                 { text: "按期辦理估驗計價審核（15日內審核、15日內付款）", docs: type === 'eng' ? ["工程估驗計價表及明細表", "估驗公文"] : ["估驗公文"] }
             ]
@@ -2051,10 +2064,10 @@ function buildModificationQuest() {
             checklist: chk1
         },
         {
-            title: "第 2 關：發包階段（新增工項底價研提與議價配合）",
+            title: "第 2 關：發包階段（決標前：新增工項底價研提與議價配合）",
             desc: c2 > 0
-                ? `針對新增項目新單價（C2 預估 $${formatNum(c2)} 元）提送單價分析與預估底價陳核，配合議價決標並簽訂契約變更協議書。`
-                : "無新增單價工項（C2=0）免訂底價免議價，以公文核准日為基準辦理契約變更協議書簽署。",
+                ? `【決標前作業】：針對新增項目新單價（C2 預估 $${formatNum(c2)} 元）提送單價分析與預估底價陳核，配合議價會議（議價決標後協議書簽署與履約移至第 3 關）。`
+                : "【決標前作業】：無新增單價工項（C2=0）免訂底價免議價，公文核准後直接進入第 3 關辦理協議書簽署與履約。",
             roleLabel: "底價核定人 (1140828一覽表，採議C2認定)",
             rolePerson: c2 > 0 ? floorLvl.approver : "免訂底價 (C2=0，無新單價工項)",
             authSubNote: c2 > 0
@@ -2066,13 +2079,12 @@ function buildModificationQuest() {
                 { name: "政府採購法第61條 (決標公告刊登時效)", url: "#" }
             ],
             checklist: [
-                { text: c2 > 0 ? "編製新增工項(C2)單價分析表及預估底價單陳報核定，並配合議價會議" : "確認原契約工項數量增減計價無誤（免議價）", docs: c2 > 0 ? (floorLvl.needReview ? ["底價審議會議資料", "底價單及底價封套", "底價分析表"] : ["底價單及底價封套", "底價分析表"]) : [] },
-                { text: "雙方簽署契約變更協議書／契約單價調整協議書，納入契約文件", docs: ["契約單價調整協議書"] }
+                { text: c2 > 0 ? "編製新增工項(C2)單價分析表及預估底價單陳報核定，並配合議價會議" : "確認原契約工項數量增減計價無誤（免議價）", docs: c2 > 0 ? (floorLvl.needReview ? ["底價審議會議資料", "底價單及底價封套", "底價分析表"] : ["底價單及底價封套", "底價分析表"]) : [] }
             ]
         },
         {
-            title: "第 3 關：履約階段（變更圖說施工督導與保險／保證金檢核）",
-            desc: `換發修正後變更設計圖說，督導監造單位及廠商依變更後契約施工，並檢核工程保險與履約保證金額度及有效期限（手冊第65點）。`,
+            title: "第 3 關：履約階段（決標後：協議書簽署、變更圖說施工督導與保險檢核）",
+            desc: `【決標後作業】：辦理契約變更協議書簽署、換發修正後變更設計圖說，督導監造單位及廠商依變更後契約施工，並檢核工程保險與履約保證金額度及有效期限（手冊第65點）。`,
             roleLabel: "分段查驗核派 / 請款核定主管 (1140828一覽表)",
             rolePerson: `分段查驗：${authAccept} ｜ 請款核定：請購單位處長`,
             authSubNote: "變更後採購金額若超過原等級，應以變更後金額之工程等級辦理各項手續（手冊第7點）。",
@@ -2082,6 +2094,7 @@ function buildModificationQuest() {
                 { name: "政府採購法第70條之1 (職業安全衛生管理)", url: "#" }
             ],
             checklist: [
+                { text: "議價決標／核准後雙方簽署契約變更協議書／契約單價調整協議書，納入契約文件", docs: ["契約單價調整協議書"] },
                 { text: "換發變更後施工圖說，督導現場依變更圖說施作與查證", docs: modType === 'eng' ? ["施工查證紀錄表", "監造(日)報表"] : [] },
                 { text: "檢核工程保險單與履約保證金額度及有效期限（必要時辦理展延或補足）", docs: modType === 'eng' ? ["營造綜合保險審查表(103.04.18)", "保險便簽範例"] : ["保險便簽範例"] },
                 { text: "更新工程資訊管理系統與工程會標案管理系統之變更金額與工期", docs: modType === 'eng' ? ["工程施工執行情形資料表"] : [] }
