@@ -792,9 +792,6 @@
                         <option value="eng" selected>工程採購</option>
                         <option value="srv_tech">委託技術服務 / 專業 / 資訊 / 社會福利 / 文創服務</option>
                         <option value="mat_gen">一般財物採購</option>
-                        <option value="mat_book">物品及醫療器材藥品</option>
-                        <option value="srv_gen">設備維修 / 一般勞務</option>
-                        <option value="srv_car">材料加工 / 宣導廣告</option>
                     </select>
                 </div>
                 <div class="form-group">
@@ -846,8 +843,6 @@
                         <option value="eng" selected>工程類</option>
                         <option value="srv_tech">委託技術服務 / 專業 / 資訊 / 勞務</option>
                         <option value="mat_gen">一般財物</option>
-                        <option value="mat_book">物品及醫療器材</option>
-                        <option value="srv_gen">一般勞務 / 維修</option>
                     </select>
                 </div>
                 <div class="form-group">
@@ -878,7 +873,6 @@
                         <option value="eng" selected>工程採購 (適用採購法第22條第1項第6款)</option>
                         <option value="srv_tech">委託技術服務 / 專業 / 資訊 / 社會福利</option>
                         <option value="mat_gen">一般財物採購</option>
-                        <option value="srv_gen">設備維修 / 一般勞務</option>
                     </select>
                 </div>
                 <div class="form-group">
@@ -1070,7 +1064,7 @@ const fileDB = [
     { name: "小額採購簽", url: "http://10.13.77.10:5000/sharing/8CTMtc71u", cat: "公文範例", st: 1, isLaw: false, cond: c => c.isSmall && c.mode === 'new' },
     { name: "會計處同意調整容納並新增基金中心", url: "http://10.13.77.10:5000/sharing/31JZ40Wrk", cat: "公文範例", st: 1, isLaw: false, cond: c => c.mode === 'new' },
     { name: "預算籌款簽", url: "http://10.13.77.10:5000/sharing/92LcyZUII", cat: "公文範例", st: 1, isLaw: false, cond: c => c.mode === 'new' },
-    { name: "施工預算書(含總表、單價明細表等)", url: "http://10.13.77.10:5000/sharing/NumFMIGd6", cat: "相關報表", st: 1, isLaw: false, cond: c => c.isEng && !c.isSmall && c.mode !== 'ext' },
+    { name: "施工預算書(含總表、單價明細表等)", url: "http://10.13.77.10:5000/sharing/Iw1DSl5p8", cat: "相關報表", st: 1, isLaw: false, cond: c => c.isEng && !c.isSmall && c.mode !== 'ext' },
     { name: "工程數量計算表", url: "http://10.13.77.10:5000/sharing/fw0d3ugAR", cat: "相關報表", st: 1, isLaw: false, cond: c => c.isEng && !c.isSmall && c.mode !== 'ext' },
     { name: "工程期程進度表範例", url: "http://10.13.77.10:5000/sharing/A0LmsHzmR", cat: "相關報表", st: 1, isLaw: false, cond: c => c.isEng && !c.isSmall && c.mode !== 'ext' },
     { name: "供應材料明細表", url: "http://10.13.77.10:5000/sharing/Tx48KYf5z", cat: "相關報表", st: 1, isLaw: false, cond: c => (c.isEng || c.isMat) && !c.isSmall && c.mode !== 'ext' },
