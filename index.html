@@ -19,6 +19,8 @@
             --warning: #d97706;
             --purple: #6b21a8;
             --navy: #1e3a8a;
+            --teal-bg: #f0fdfa;
+            --teal-border: #99f6e4;
         }
 
         html {
@@ -274,7 +276,7 @@
             display: none;
         }
 
-        /* 戰情看板 */
+        /* 戰情看板 (點擊指標卡可直接開啟法規依據頁面) */
         .status-dashboard {
             background: var(--card-bg);
             border-radius: 12px;
@@ -291,7 +293,15 @@
             margin-bottom: 0.75rem;
             display: flex;
             align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
             gap: 0.5rem;
+        }
+
+        .dashboard-hint {
+            font-size: 0.78rem;
+            font-weight: normal;
+            color: var(--text-muted);
         }
 
         .badge-grid {
@@ -301,11 +311,22 @@
         }
 
         .badge-card {
+            display: block;
+            text-decoration: none;
+            color: inherit;
             background-color: #f8fafc;
             border: 1px solid var(--border);
             border-left: 4px solid var(--secondary);
             padding: 0.65rem 0.85rem;
             border-radius: 6px;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+            cursor: pointer;
+        }
+
+        .badge-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(15, 76, 129, 0.12);
+            border-color: var(--primary);
         }
 
         .badge-card.alert { border-left-color: var(--accent); background-color: #fff5f5; }
@@ -313,11 +334,28 @@
         .badge-card.purple { border-left-color: var(--purple); background-color: #faf5ff; }
         .badge-card.navy { border-left-color: var(--navy); background-color: #eff6ff; }
 
+        .badge-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 0.35rem;
+            margin-bottom: 0.2rem;
+        }
+
         .badge-title {
             font-size: 0.75rem;
             color: var(--text-muted);
             font-weight: bold;
-            margin-bottom: 0.15rem;
+        }
+
+        .badge-law-tag {
+            font-size: 0.7rem;
+            color: var(--primary);
+            background: rgba(15, 76, 129, 0.08);
+            padding: 0.08rem 0.38rem;
+            border-radius: 4px;
+            white-space: nowrap;
+            font-weight: 600;
         }
 
         .badge-value {
@@ -453,7 +491,7 @@
             gap: 0.4rem;
         }
 
-        /* 法規及作業要點獨立區塊 */
+        /* 法規及作業要點獨立區塊 (兩大部分：一、法規 二、公司內規) */
         .law-section {
             background: #ffffff;
             border: 1px solid var(--border);
@@ -464,13 +502,39 @@
         }
 
         .law-section-title {
-            font-size: 0.92rem;
+            font-size: 0.95rem;
             font-weight: bold;
             color: var(--purple);
-            margin-bottom: 0.6rem;
+            margin-bottom: 0.65rem;
             display: flex;
             align-items: center;
             gap: 0.4rem;
+        }
+
+        .law-group-header {
+            font-size: 0.86rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-top: 0.75rem;
+            margin-bottom: 0.4rem;
+            padding-bottom: 0.2rem;
+            border-bottom: 1px solid var(--primary-light);
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .law-group-header:first-child {
+            margin-top: 0;
+        }
+
+        .law-subgroup-header {
+            font-size: 0.82rem;
+            font-weight: bold;
+            color: var(--secondary);
+            margin-top: 0.55rem;
+            margin-bottom: 0.3rem;
+            padding-left: 0.2rem;
         }
 
         .law-link-list {
@@ -501,6 +565,18 @@
             font-weight: 600;
         }
 
+        .law-link-item.internal {
+            background: var(--teal-bg);
+            border: 1px dashed #5eead4;
+        }
+
+        .law-link-item.internal:hover {
+            background: #ccfbf1;
+            border-color: var(--secondary);
+            color: #115e59;
+            font-weight: 600;
+        }
+
         .authority-highlight {
             background: #fff;
             border: 1px solid var(--border);
@@ -511,7 +587,8 @@
         }
 
         .authority-highlight .role { font-size: 0.78rem; color: var(--text-muted); }
-        .authority-highlight .person { font-size: 1.05rem; font-weight: bold; color: var(--text-main); }
+        .authority-highlight .person { font-size: 1.02rem; font-weight: bold; color: var(--text-main); }
+        .authority-subnote { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.25rem; }
 
         .checklist-group {
             display: flex;
@@ -521,15 +598,16 @@
 
         .check-item-container {
             display: flex;
-            align-items: center;
+            flex-direction: column;
             background: #fff;
-            padding: 0.55rem 0.75rem;
+            padding: 0.6rem 0.75rem;
             border-radius: 6px;
             border: 1px solid var(--border);
             transition: background-color 0.2s;
+            gap: 0.4rem;
         }
 
-        .check-item-container:hover { background: #f1f5f9; }
+        .check-item-container:hover { background: #f8fafc; }
 
         .check-item-left {
             display: flex;
@@ -548,6 +626,35 @@
         }
 
         .check-text { font-size: 0.88rem; line-height: 1.45; }
+
+        /* 檢核項目對應之實體文件快捷按鈕 */
+        .check-doc-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+            padding-left: 1.6rem;
+        }
+
+        .check-doc-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--primary);
+            background: var(--primary-light);
+            border: 1px solid #bfdbfe;
+            border-radius: 5px;
+            padding: 0.15rem 0.5rem;
+            text-decoration: none;
+            transition: all 0.15s;
+        }
+
+        .check-doc-pill:hover {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+        }
 
         /* 相關範本與檔案連結區塊 */
         .template-box {
@@ -808,7 +915,7 @@
                 <div class="banner-row">
                     <div>
                         <span>💡 契約變更雙軌金額：</span>
-                        <strong>累計金額：$<span id="txtModAccum">0</span> 元 (公文核決) ｜ 淨增減帳：$<span id="txtModNet">0</span> 元 (預算書與決標公告)</strong>
+                        <strong>累計金額：$<span id="txtModAccum">0</span> 元 (公文核決) ｜ 淨增減帳：$<span id="txtModNet">0</span> 元 (變更預算核決與公告)</strong>
                     </div>
                 </div>
                 <div class="banner-row" style="border-top:1px dashed var(--border); padding-top:0.35rem;">
@@ -823,36 +930,55 @@
         </div>
     </div>
 
-    <!-- 案件定性與採購路徑戰情看板 (完整保留原 6 張指標卡) -->
+    <!-- 案件定性與採購路徑戰情看板 (6 張指標卡皆可點擊直達對應法規依據頁面) -->
     <div class="status-dashboard">
         <div class="dashboard-title">
-            <span>📊</span> 案件定性與採購路徑指標
+            <span>📊 案件定性與採購路徑指標</span>
+            <span class="dashboard-hint">💡 點擊各指標卡片即可直接開啟對應法規依據頁面</span>
         </div>
         <div class="badge-grid">
-            <div class="badge-card" id="cardScale">
-                <div class="badge-title" id="lblScaleTitle">法定採購級距 (細則第6條第3款)</div>
+            <a class="badge-card" id="cardScale" href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030058&flno=6" target="_blank" rel="noopener noreferrer">
+                <div class="badge-header-row">
+                    <div class="badge-title" id="lblScaleTitle">法定採購級距 (細則第6條第3款)</div>
+                    <span class="badge-law-tag">📖 法規 ↗</span>
+                </div>
                 <div class="badge-value" id="resScale">公告金額以上未達查核</div>
-            </div>
-            <div class="badge-card success">
-                <div class="badge-title">建議招標方式及法條依據</div>
+            </a>
+            <a class="badge-card success" id="cardTender" href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030057&flno=19" target="_blank" rel="noopener noreferrer">
+                <div class="badge-header-row">
+                    <div class="badge-title">建議招標方式及法條依據</div>
+                    <span class="badge-law-tag">📖 法規 ↗</span>
+                </div>
                 <div class="badge-value" id="resTenderType">公開招標 (第19條)</div>
-            </div>
-            <div class="badge-card">
-                <div class="badge-title">建議決標原則</div>
+            </a>
+            <a class="badge-card" id="cardAward" href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030057&flno=52" target="_blank" rel="noopener noreferrer">
+                <div class="badge-header-row">
+                    <div class="badge-title">建議決標原則</div>
+                    <span class="badge-law-tag">📖 法規 ↗</span>
+                </div>
                 <div class="badge-value" id="resAwardType">最低標決標</div>
-            </div>
-            <div class="badge-card alert">
-                <div class="badge-title">底價審議小組機制</div>
+            </a>
+            <a class="badge-card alert" id="cardReview" href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030057&flno=46" target="_blank" rel="noopener noreferrer">
+                <div class="badge-header-row">
+                    <div class="badge-title">底價審議小組機制 (依預算/C2認定)</div>
+                    <span class="badge-law-tag">📖 法規 ↗</span>
+                </div>
                 <div class="badge-value" id="resReviewNotice">需召開</div>
-            </div>
-            <div class="badge-card navy" id="cardSupervision">
-                <div class="badge-title">監辦主管機關 (開標/決標/驗收)</div>
+            </a>
+            <a class="badge-card navy" id="cardSupervision" href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030057&flno=13" target="_blank" rel="noopener noreferrer">
+                <div class="badge-header-row">
+                    <div class="badge-title">監辦主管機關 (開標/決標/驗收)</div>
+                    <span class="badge-law-tag">📖 法規 ↗</span>
+                </div>
                 <div class="badge-value" id="resSupervision">機關主會計及政風監辦</div>
-            </div>
-            <div class="badge-card purple" id="cardNotice">
-                <div class="badge-title">決標資訊公開判定</div>
+            </a>
+            <a class="badge-card purple" id="cardNotice" href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030057&flno=61" target="_blank" rel="noopener noreferrer">
+                <div class="badge-header-row">
+                    <div class="badge-title">決標資訊公開判定</div>
+                    <span class="badge-law-tag">📖 法規 ↗</span>
+                </div>
                 <div class="badge-value" id="resNotice">決標日起 30 日內刊登決標公告</div>
-            </div>
+            </a>
         </div>
     </div>
 
@@ -867,31 +993,33 @@
         </div>
 
         <div class="quest-grid">
-            <!-- 左欄：工程人員任務指南、法規依據與權責 -->
+            <!-- 左欄：工程人員任務指南、法規與公司內規專區、權責核定 -->
             <div>
                 <div class="mission-box">
                     <div class="mission-title">🎯 本關核心任務與指引 (工程人員作業)</div>
                     <div id="missionDesc" style="font-size:0.9rem;"></div>
                 </div>
 
+                <!-- 本關法規依據與作業要點：分為「一、法規」與「二、公司內規(履約含工程及職安)」 -->
                 <div class="law-section">
                     <div class="law-section-title">⚖️ 本關法規依據與作業要點</div>
-                    <div class="law-link-list" id="lawLinkContainer"></div>
+                    <div id="lawLinkContainer"></div>
                 </div>
 
                 <div class="authority-highlight">
                     <div class="role" id="authRoleLabel">基隆分公司本關核定主管</div>
                     <div class="person" id="authPerson">請購單位處長</div>
+                    <div class="authority-subnote" id="authSubNote"></div>
                 </div>
 
                 <div id="extraNoticeBox" style="font-size:0.85rem; color:var(--warning); font-weight:600; padding:0.25rem 0.15rem;"></div>
             </div>
 
-            <!-- 右欄：本關必備文件與要件 (無點擊連結) 與 相關檔案下載區 -->
+            <!-- 右欄：本關必備文件與要件 (有對應文件者可直接點出) 與 相關檔案下載區 -->
             <div>
                 <div class="mission-box" style="background:#fff;">
                     <div class="mission-title">
-                        <span>📋</span> 本關必備文件與要件 (完成請勾選)
+                        <span>📋</span> 本關必備文件與要件 (完成請勾選，有對應範本者可直接點擊開啟)
                     </div>
                     <div class="checklist-group" id="questChecklist"></div>
 
@@ -919,9 +1047,6 @@ let fontPct = 100;
 
 const STAGE_NAMES = ["預算階段", "發包階段", "履約階段", "驗收階段"];
 
-// ====================================================
-// 字體大小調整功能 (80% ~ 150%)
-// ====================================================
 function adjustFontSize(delta) {
     fontPct = Math.min(150, Math.max(80, fontPct + delta));
     applyFontSize();
@@ -939,9 +1064,6 @@ function applyFontSize() {
     document.getElementById('fontPctLabel').innerText = fontPct + '%';
 }
 
-// ====================================================
-// 檔案資料庫 (由 檔案連結261221.xlsx 完整匯入，st: 1預算 2發包 3履約 4驗收)
-// ====================================================
 const fileDB = [
     // ---------- 第 1 關：預算階段 (st: 1) ----------
     { name: "採購法源、招標方式簽呈(範例)", url: "http://10.13.77.10:5000/sharing/K4iuZHO4G", cat: "公文範例", st: 1, isLaw: false, cond: c => !c.isSmall && c.mode === 'new' },
@@ -963,22 +1085,23 @@ const fileDB = [
     { name: "現金支出預算明細表", url: "http://10.13.77.10:5000/sharing/sEkIJ6Cqe", cat: "相關報表", st: 1, isLaw: false, cond: c => c.mode === 'new' },
     { name: "預估現金動支預算申請表", url: "http://10.13.77.10:5000/sharing/7nfBCUnMB", cat: "相關報表", st: 1, isLaw: false, cond: c => c.mode === 'new' },
     { name: "施工說明書(範例)", url: "http://10.13.77.10:5000/sharing/zm3XrtKua", cat: "相關報表", st: 1, isLaw: false, cond: c => c.isEng && !c.isSmall && c.mode === 'new' },
-    // 預算階段法規(左側)
-    { name: "權責金額核准一覽表(1140828版本)", url: "http://10.13.77.10:5000/sharing/0jSeigBxO", cat: "法規及作業要點", st: 1, isLaw: true, cond: c => true },
-    { name: "臺灣港務股份有限公司工程處理作業參考手冊(114.2.6版本)", url: "http://10.13.77.10:5000/sharing/oFxC7G9IX", cat: "法規及作業要點", st: 1, isLaw: true, cond: c => c.isEng },
-    { name: "港埠工程生態檢核注意事項執行參考作業手冊(113)", url: "http://10.13.77.10:5000/sharing/Xbqsztcrs", cat: "法規及作業要點", st: 1, isLaw: true, cond: c => c.isEng && !c.isSmall },
-    { name: "臺灣港務股份有限公司管線管理注意事項_V1", url: "http://10.13.77.10:5000/sharing/b96po3ECq", cat: "法規及作業要點", st: 1, isLaw: true, cond: c => c.isEng && !c.isSmall },
+    // 預算階段公司內規(左側)
+    { name: "權責金額核准一覽表(1140828版本)", url: "http://10.13.77.10:5000/sharing/0jSeigBxO", cat: "公司內規", internalGroup: "gen", st: 1, isLaw: true, cond: c => true },
+    { name: "臺灣港務股份有限公司工程處理作業參考手冊(114.2.6版本)", url: "http://10.13.77.10:5000/sharing/oFxC7G9IX", cat: "公司內規", internalGroup: "eng", st: 1, isLaw: true, cond: c => c.isEng },
+    { name: "港埠工程生態檢核注意事項執行參考作業手冊(113)", url: "http://10.13.77.10:5000/sharing/Xbqsztcrs", cat: "公司內規", internalGroup: "eng", st: 1, isLaw: true, cond: c => c.isEng && !c.isSmall },
+    { name: "臺灣港務股份有限公司管線管理注意事項_V1", url: "http://10.13.77.10:5000/sharing/b96po3ECq", cat: "公司內規", internalGroup: "eng", st: 1, isLaw: true, cond: c => c.isEng && !c.isSmall },
 
-    // ---------- 第 2 關：發包階段 (st: 2，工程人員配合發包/底價/評選/契約文件準備) ----------
-    // 法規及作業要點(左側)
-    { name: "承攬廠商違反職業安全衛生管理作業規定與發生職業災害扣罰款事項及標準(113.5.9)", url: "http://10.13.77.10:5000/sharing/2XmQQOHHp", cat: "法規及作業要點", st: 2, isLaw: true, cond: c => c.isEng && !c.isSmall },
-    { name: "承攬廠商職業安全衛生管理要點(115.10.21)", url: "http://10.13.77.10:5000/sharing/5BmzZsAEq", cat: "法規及作業要點", st: 2, isLaw: true, cond: c => !c.isSmall },
-    { name: "承攬廠商職業安全衛生管理規範(112.10.30)", url: "http://10.13.77.10:5000/sharing/cKWyD5FKI", cat: "法規及作業要點", st: 2, isLaw: true, cond: c => c.isEng && !c.isSmall },
-    { name: "財物及勞務採購承攬廠商違反職安衛規定扣罰款標準(1151016)-1", url: "http://10.13.77.10:5000/sharing/Aqt9o1Y9c", cat: "法規及作業要點", st: 2, isLaw: true, cond: c => !c.isEng && !c.isSmall },
-    { name: "財物及勞務採購承攬廠商違反職安衛規定扣罰款標準(1151016)-2", url: "http://10.13.77.10:5000/sharing/LEd9NoHv6", cat: "法規及作業要點", st: 2, isLaw: true, cond: c => !c.isEng && !c.isSmall },
-    { name: "財物及勞務採購承攬廠商違反職安衛規定扣罰款標準(1151016)-3", url: "http://10.13.77.10:5000/sharing/ij6jQIAEl", cat: "法規及作業要點", st: 2, isLaw: true, cond: c => !c.isEng && !c.isSmall },
-    { name: "廠商參與政府採購可能涉及之法律責任", url: "http://10.13.77.10:5000/sharing/HXp5VuGne", cat: "法規及作業要點", st: 2, isLaw: true, cond: c => !c.isSmall },
-    { name: "公共工程施工階段契約約定權責分工表", url: "http://10.13.77.10:5000/sharing/NzUPr1gSG", cat: "法規及作業要點", st: 2, isLaw: true, cond: c => c.isEng && !c.isSmall },
+    // ---------- 第 2 關：發包階段 (st: 2) ----------
+    // 公司內規(左側)
+    { name: "權責金額核准一覽表(1140828版本)", url: "http://10.13.77.10:5000/sharing/0jSeigBxO", cat: "公司內規", internalGroup: "gen", st: 2, isLaw: true, cond: c => true },
+    { name: "承攬廠商違反職業安全衛生管理作業規定與發生職業災害扣罰款事項及標準(113.5.9)", url: "http://10.13.77.10:5000/sharing/2XmQQOHHp", cat: "公司內規", internalGroup: "osh", st: 2, isLaw: true, cond: c => c.isEng && !c.isSmall },
+    { name: "承攬廠商職業安全衛生管理要點(115.10.21)", url: "http://10.13.77.10:5000/sharing/5BmzZsAEq", cat: "公司內規", internalGroup: "osh", st: 2, isLaw: true, cond: c => !c.isSmall },
+    { name: "承攬廠商職業安全衛生管理規範(112.10.30)", url: "http://10.13.77.10:5000/sharing/cKWyD5FKI", cat: "公司內規", internalGroup: "osh", st: 2, isLaw: true, cond: c => c.isEng && !c.isSmall },
+    { name: "財物及勞務採購承攬廠商違反職安衛規定扣罰款標準(1151016)-1", url: "http://10.13.77.10:5000/sharing/Aqt9o1Y9c", cat: "公司內規", internalGroup: "osh", st: 2, isLaw: true, cond: c => !c.isEng && !c.isSmall },
+    { name: "財物及勞務採購承攬廠商違反職安衛規定扣罰款標準(1151016)-2", url: "http://10.13.77.10:5000/sharing/LEd9NoHv6", cat: "公司內規", internalGroup: "osh", st: 2, isLaw: true, cond: c => !c.isEng && !c.isSmall },
+    { name: "財物及勞務採購承攬廠商違反職安衛規定扣罰款標準(1151016)-3", url: "http://10.13.77.10:5000/sharing/ij6jQIAEl", cat: "公司內規", internalGroup: "osh", st: 2, isLaw: true, cond: c => !c.isEng && !c.isSmall },
+    { name: "廠商參與政府採購可能涉及之法律責任", url: "http://10.13.77.10:5000/sharing/HXp5VuGne", cat: "公司內規", internalGroup: "gen", st: 2, isLaw: true, cond: c => !c.isSmall },
+    { name: "公共工程施工階段契約約定權責分工表", url: "http://10.13.77.10:5000/sharing/NzUPr1gSG", cat: "公司內規", internalGroup: "eng", st: 2, isLaw: true, cond: c => c.isEng && !c.isSmall },
     // 公文範例
     { name: "二次流標再公告簽", url: "http://10.13.77.10:5000/sharing/EHAvH00fd", cat: "公文範例", st: 2, isLaw: false, cond: c => !c.isSmall && c.mode === 'new' },
     { name: "小額採購簽(發包)", url: "http://10.13.77.10:5000/sharing/bQcUFQGQQ", cat: "公文範例", st: 2, isLaw: false, cond: c => c.isSmall && c.mode === 'new' },
@@ -993,13 +1116,13 @@ const fileDB = [
     { name: "底價分析表", url: "http://10.13.77.10:5000/sharing/VDxlwzeji", cat: "底價及相關報表", st: 2, isLaw: false, cond: c => !c.isSmall && c.needsFloor },
     { name: "購案市價調查表", url: "http://10.13.77.10:5000/sharing/ZmNHnyopS", cat: "底價及相關報表", st: 2, isLaw: false, cond: c => !c.isSmall && c.needsFloor },
     { name: "簽到單", url: "http://10.13.77.10:5000/sharing/LfDzYqQkN", cat: "底價及相關報表", st: 2, isLaw: false, cond: c => !c.isSmall },
-    // 評選作業表單 (僅採評選/審查機制時顯示)
+    // 評選作業表單
     { name: "評分表V1", url: "http://10.13.77.10:5000/sharing/2ayGnwiD4", cat: "評選作業", st: 2, isLaw: false, cond: c => !c.isSmall && c.isEval },
     { name: "採購評審委員切結書X5", url: "http://10.13.77.10:5000/sharing/CIE06QjmS", cat: "評選作業", st: 2, isLaw: false, cond: c => !c.isSmall && c.isEval },
     { name: "評審總表X2", url: "http://10.13.77.10:5000/sharing/dD76Y6R6h", cat: "評選作業", st: 2, isLaw: false, cond: c => !c.isSmall && c.isEval },
     { name: "評選會議簡報0828(改後)", url: "http://10.13.77.10:5000/sharing/f9zeN2XIM", cat: "評選作業", st: 2, isLaw: false, cond: c => !c.isSmall && c.isEval },
     { name: "評選簽到單X1", url: "http://10.13.77.10:5000/sharing/ENtqpHmI5", cat: "評選作業", st: 2, isLaw: false, cond: c => !c.isSmall && c.isEval },
-    // 招標契約文件(工程人員提供之技術/契約附件)
+    // 招標與契約附件
     { name: "採購招標文件自我檢核表(109.09定稿版)", url: "http://10.13.77.10:5000/sharing/C7sTt8Qe2", cat: "招標與契約附件", st: 2, isLaw: false, cond: c => !c.isSmall && c.mode === 'new' },
     { name: "電子招標文件清單", url: "http://10.13.77.10:5000/sharing/5LTHxcVrp", cat: "招標與契約附件", st: 2, isLaw: false, cond: c => !c.isSmall && c.mode === 'new' },
     { name: "公共工程施工階段契約約定權責分工表", url: "http://10.13.77.10:5000/sharing/PHDOx4RRN", cat: "招標與契約附件", st: 2, isLaw: false, cond: c => c.isEng && !c.isSmall && c.mode === 'new' },
@@ -1011,27 +1134,30 @@ const fileDB = [
     { name: "契約單價調整協議書", url: "http://10.13.77.10:5000/sharing/kkGp41bue", cat: "招標與契約附件", st: 2, isLaw: false, cond: c => !c.isSmall },
 
     // ---------- 第 3 關：履約階段 (st: 3) ----------
-    // 法規及作業要點(職業安全衛生 & 工程)
-    { name: "臺灣港務股份有限公司職業災害處理注意事項", url: "http://10.13.77.10:5000/sharing/ktIXaZkKM", cat: "法規及作業要點(職業安全衛生)", st: 3, isLaw: true, cond: c => c.isEng },
-    { name: "臺灣港務股份有限公司職災事故調查程序", url: "http://10.13.77.10:5000/sharing/9mVujhYAw", cat: "法規及作業要點(職業安全衛生)", st: 3, isLaw: true, cond: c => c.isEng },
-    { name: "勞動部公布重大職業災害案件作業要點", url: "http://10.13.77.10:5000/sharing/1VGP3XEVv", cat: "法規及作業要點(職業安全衛生)", st: 3, isLaw: true, cond: c => c.isEng },
-    { name: "職業安全衛生督導專案小組實施要點(115.11.4)", url: "http://10.13.77.10:5000/sharing/GfyEfKThc", cat: "法規及作業要點(職業安全衛生)", st: 3, isLaw: true, cond: c => c.isEng },
-    { name: "交通部所屬機關在建工程職業災害案件通報流程", url: "http://10.13.77.10:5000/sharing/zPzJziREc", cat: "法規及作業要點(職業安全衛生)", st: 3, isLaw: true, cond: c => c.isEng },
-    { name: "臺灣港務股份有限公司重大職業災害通報應變作業要點(106.10.17)", url: "http://10.13.77.10:5000/sharing/XONdehRz1", cat: "法規及作業要點(職業安全衛生)", st: 3, isLaw: true, cond: c => c.isEng },
-    { name: "加強公共工程職業安全衛生管理作業要點修正規定", url: "http://10.13.77.10:5000/sharing/n9PXqD5JS", cat: "法規及作業要點(職業安全衛生)", st: 3, isLaw: true, cond: c => c.isEng },
-    { name: "總公司頒布「高風險施工項目作業標準文件」", url: "http://10.13.77.10:5000/sharing/GpRaWx4Il", cat: "法規及作業要點(工程)", st: 3, isLaw: true, cond: c => c.isEng },
-    { name: "基隆港務分公司工程施工稽核作業工作計畫", url: "http://10.13.77.10:5000/sharing/eJJ06W3VX", cat: "法規及作業要點(工程)", st: 3, isLaw: true, cond: c => c.isEng },
-    { name: "修正「公共工程施工品質管理制度」--工程契約", url: "http://10.13.77.10:5000/sharing/KmZ1q0PHh", cat: "法規及作業要點(工程)", st: 3, isLaw: true, cond: c => c.isEng },
-    { name: "工程查驗作業規定", url: "http://10.13.77.10:5000/sharing/zZ52KCLP1", cat: "法規及作業要點(工程)", st: 3, isLaw: true, cond: c => c.isEng },
-    { name: "材料取樣送驗程序99.10.12", url: "http://10.13.77.10:5000/sharing/SpAaMn8ZG", cat: "法規及作業要點(工程)", st: 3, isLaw: true, cond: c => c.isEng },
-    { name: "營繕工程作業規定", url: "http://10.13.77.10:5000/sharing/VN1MA5Oxj", cat: "法規及作業要點(工程)", st: 3, isLaw: true, cond: c => c.isEng },
-    { name: "基隆港務分公司工程品質抽查作業要點", url: "http://10.13.77.10:5000/sharing/ZU1ceWVAC", cat: "法規及作業要點(工程)", st: 3, isLaw: true, cond: c => c.isEng },
-    { name: "基隆港務分公司工程稽核小組稽核工作計畫(115.2.6)", url: "http://10.13.77.10:5000/sharing/IRC01suZI", cat: "法規及作業要點(工程)", st: 3, isLaw: true, cond: c => c.isEng },
-    { name: "臺灣港務股份有限公司工程督導(稽核)標準作業流程手冊", url: "http://10.13.77.10:5000/sharing/DsB6Qk6Wp", cat: "法規及作業要點(工程)", st: 3, isLaw: true, cond: c => c.isEng },
-    { name: "臺灣港務股份有限公司工程督導暨稽核作業要點113.1.29(修正)", url: "http://10.13.77.10:5000/sharing/osjxVkRA3", cat: "法規及作業要點(工程)", st: 3, isLaw: true, cond: c => c.isEng },
-    { name: "港區道路、碼頭與其他港埠設施挖掘作業要點(113.4.8版本)", url: "http://10.13.77.10:5000/sharing/SKrbpp8l4", cat: "法規及作業要點(工程)", st: 3, isLaw: true, cond: c => c.isEng },
-    { name: "臺灣港務股份有限公司辦理重大工程施工計畫審議原則(115.8.27)", url: "http://10.13.77.10:5000/sharing/Lm52Kmw5H", cat: "法規及作業要點(工程)", st: 3, isLaw: true, cond: c => c.isEng && !c.isSmall },
-    { name: "工程作業規定", url: "http://10.13.77.10:5000/sharing/ZNYiIU9tB", cat: "法規及作業要點", st: 3, isLaw: true, cond: c => c.isEng },
+    // 公司內規 - 職安衛類 (internalGroup: 'osh')
+    { name: "臺灣港務股份有限公司職業災害處理注意事項", url: "http://10.13.77.10:5000/sharing/ktIXaZkKM", cat: "公司內規(職安)", internalGroup: "osh", st: 3, isLaw: true, cond: c => c.isEng },
+    { name: "臺灣港務股份有限公司職災事故調查程序", url: "http://10.13.77.10:5000/sharing/9mVujhYAw", cat: "公司內規(職安)", internalGroup: "osh", st: 3, isLaw: true, cond: c => c.isEng },
+    { name: "勞動部公布重大職業災害案件作業要點", url: "http://10.13.77.10:5000/sharing/1VGP3XEVv", cat: "公司內規(職安)", internalGroup: "osh", st: 3, isLaw: true, cond: c => c.isEng },
+    { name: "職業安全衛生督導專案小組實施要點(115.11.4)", url: "http://10.13.77.10:5000/sharing/GfyEfKThc", cat: "公司內規(職安)", internalGroup: "osh", st: 3, isLaw: true, cond: c => c.isEng },
+    { name: "交通部所屬機關在建工程職業災害案件通報流程", url: "http://10.13.77.10:5000/sharing/zPzJziREc", cat: "公司內規(職安)", internalGroup: "osh", st: 3, isLaw: true, cond: c => c.isEng },
+    { name: "臺灣港務股份有限公司重大職業災害通報應變作業要點(106.10.17)", url: "http://10.13.77.10:5000/sharing/XONdehRz1", cat: "公司內規(職安)", internalGroup: "osh", st: 3, isLaw: true, cond: c => c.isEng },
+    { name: "加強公共工程職業安全衛生管理作業要點修正規定", url: "http://10.13.77.10:5000/sharing/n9PXqD5JS", cat: "公司內規(職安)", internalGroup: "osh", st: 3, isLaw: true, cond: c => c.isEng },
+    // 公司內規 - 工程類 (internalGroup: 'eng')
+    { name: "總公司頒布「高風險施工項目作業標準文件」", url: "http://10.13.77.10:5000/sharing/GpRaWx4Il", cat: "公司內規(工程)", internalGroup: "eng", st: 3, isLaw: true, cond: c => c.isEng },
+    { name: "基隆港務分公司工程施工稽核作業工作計畫", url: "http://10.13.77.10:5000/sharing/eJJ06W3VX", cat: "公司內規(工程)", internalGroup: "eng", st: 3, isLaw: true, cond: c => c.isEng },
+    { name: "修正「公共工程施工品質管理制度」--工程契約", url: "http://10.13.77.10:5000/sharing/KmZ1q0PHh", cat: "公司內規(工程)", internalGroup: "eng", st: 3, isLaw: true, cond: c => c.isEng },
+    { name: "工程查驗作業規定", url: "http://10.13.77.10:5000/sharing/zZ52KCLP1", cat: "公司內規(工程)", internalGroup: "eng", st: 3, isLaw: true, cond: c => c.isEng },
+    { name: "材料取樣送驗程序99.10.12", url: "http://10.13.77.10:5000/sharing/SpAaMn8ZG", cat: "公司內規(工程)", internalGroup: "eng", st: 3, isLaw: true, cond: c => c.isEng },
+    { name: "營繕工程作業規定", url: "http://10.13.77.10:5000/sharing/VN1MA5Oxj", cat: "公司內規(工程)", internalGroup: "eng", st: 3, isLaw: true, cond: c => c.isEng },
+    { name: "基隆港務分公司工程品質抽查作業要點", url: "http://10.13.77.10:5000/sharing/ZU1ceWVAC", cat: "公司內規(工程)", internalGroup: "eng", st: 3, isLaw: true, cond: c => c.isEng },
+    { name: "基隆港務分公司工程稽核小組稽核工作計畫(115.2.6)", url: "http://10.13.77.10:5000/sharing/IRC01suZI", cat: "公司內規(工程)", internalGroup: "eng", st: 3, isLaw: true, cond: c => c.isEng },
+    { name: "臺灣港務股份有限公司工程督導(稽核)標準作業流程手冊", url: "http://10.13.77.10:5000/sharing/DsB6Qk6Wp", cat: "公司內規(工程)", internalGroup: "eng", st: 3, isLaw: true, cond: c => c.isEng },
+    { name: "臺灣港務股份有限公司工程督導暨稽核作業要點113.1.29(修正)", url: "http://10.13.77.10:5000/sharing/osjxVkRA3", cat: "公司內規(工程)", internalGroup: "eng", st: 3, isLaw: true, cond: c => c.isEng },
+    { name: "臺灣港務股份有限公司工程處理作業參考手冊(114.2.6版本)", url: "http://10.13.77.10:5000/sharing/oFxC7G9IX", cat: "公司內規(工程)", internalGroup: "eng", st: 3, isLaw: true, cond: c => c.isEng },
+    { name: "港區道路、碼頭與其他港埠設施挖掘作業要點(113.4.8版本)", url: "http://10.13.77.10:5000/sharing/SKrbpp8l4", cat: "公司內規(工程)", internalGroup: "eng", st: 3, isLaw: true, cond: c => c.isEng },
+    { name: "臺灣港務股份有限公司管線管理注意事項_V1", url: "http://10.13.77.10:5000/sharing/b96po3ECq", cat: "公司內規(工程)", internalGroup: "eng", st: 3, isLaw: true, cond: c => c.isEng },
+    { name: "臺灣港務股份有限公司辦理重大工程施工計畫審議原則(115.8.27)", url: "http://10.13.77.10:5000/sharing/Lm52Kmw5H", cat: "公司內規(工程)", internalGroup: "eng", st: 3, isLaw: true, cond: c => c.isEng && !c.isSmall },
+    { name: "工程作業規定", url: "http://10.13.77.10:5000/sharing/ZNYiIU9tB", cat: "公司內規(工程)", internalGroup: "eng", st: 3, isLaw: true, cond: c => c.isEng },
     // 公文範例
     { name: "保險便簽範例", url: "http://10.13.77.10:5000/sharing/NAkzNBPGT", cat: "公文範例", st: 3, isLaw: false, cond: c => !c.isSmall },
     { name: "施工前協調說明會_會議記錄格式", url: "http://10.13.77.10:5000/sharing/IB7avEu1l", cat: "公文範例", st: 3, isLaw: false, cond: c => c.isEng },
@@ -1098,6 +1224,10 @@ const fileDB = [
     { name: "會勘簽到單(通用)", url: "http://10.13.77.10:5000/sharing/B5KLkTqnu", cat: "其他表單", st: 3, isLaw: false, cond: c => true },
 
     // ---------- 第 4 關：驗收階段 (st: 4，含決算與入財產) ----------
+    // 公司內規(左側)
+    { name: "權責金額核准一覽表(1140828版本)", url: "http://10.13.77.10:5000/sharing/0jSeigBxO", cat: "公司內規", internalGroup: "gen", st: 4, isLaw: true, cond: c => true },
+    { name: "臺灣港務股份有限公司工程處理作業參考手冊(114.2.6版本)", url: "http://10.13.77.10:5000/sharing/oFxC7G9IX", cat: "公司內規", internalGroup: "eng", st: 4, isLaw: true, cond: c => c.isEng },
+    // 表單與公文
     { name: "延後報驗簽", url: "http://10.13.77.10:5000/sharing/uIaNwiCTf", cat: "公文範例", st: 4, isLaw: false, cond: c => !c.isSmall },
     { name: "開口契約實作數量結算追減併入結算驗收簽(範例)", url: "http://10.13.77.10:5000/sharing/kTmegXd0a", cat: "公文範例", st: 4, isLaw: false, cond: c => !c.isSmall },
     { name: "延後決算簽", url: "http://10.13.77.10:5000/sharing/vhkDDQC74", cat: "公文範例", st: 4, isLaw: false, cond: c => !c.isSmall },
@@ -1119,7 +1249,11 @@ const fileDB = [
     { name: "竣工圖目錄圖籤(A1或A3)-2004", url: "http://10.13.77.10:5000/sharing/Q6xjuXzh0", cat: "工程圖簽", st: 4, isLaw: false, cond: c => c.isEng }
 ];
 
-// 全國法規資料庫單一法條精準連結
+function findFileUrl(fileName) {
+    const found = fileDB.find(f => f.name === fileName);
+    return found ? found.url : null;
+}
+
 function getLawUrl(lawName) {
     let pcode = "";
     if (lawName.includes("政府採購法施行細則")) pcode = "A0030058";
@@ -1187,7 +1321,6 @@ function switchMode(mode) {
     initQuest();
 }
 
-// 取得法定採購級距與工程五級分類 (參考手冊第5點)
 function getLegalScale(type, totalProcAmount) {
     let engGrade = "";
     if (type === 'eng') {
@@ -1220,74 +1353,125 @@ function getLegalScale(type, totalProcAmount) {
     }
 }
 
-function getAuthMatrix(type, amt) {
+function getAuthMatrix(type, procAmt, budgetAmt) {
+    if (budgetAmt === undefined) budgetAmt = procAmt;
     let authPlan = "", authReview = "", authFloor = "", authFloorLeader = "", authAccept = "", authHost = "";
     let needReview = false;
 
     if (type === 'eng') {
-        if (amt <= 150000) {
-            authPlan = "請購單位經理"; authReview = "請購單位經理"; authFloor = "請購單位經理";
-            authFloorLeader = "免召開"; authAccept = "請購單位經理"; authHost = "無 (逕洽辦理)";
-        } else if (amt < 10000000) {
-            authPlan = "請購單位處長"; authReview = "請購單位處長"; authFloor = "請購單位處長 (通案授權免開審議)";
-            authFloorLeader = "免召開 (通案授權處長核定)"; authAccept = "請購單位處長";
-            authHost = amt < 1500000 ? "採購單位經理" : "採購單位副處長";
-        } else if (amt < 100000000) {
-            authPlan = "總工程司 (幕僚長)"; authReview = "總工程司 (幕僚長)"; authFloor = "總工程司 (幕僚長)";
-            authFloorLeader = "請購單位處長"; authAccept = "請購單位處長"; authHost = "採購單位副處長";
-            needReview = true;
-        } else if (amt < 200000000) {
-            authPlan = "副總經理"; authReview = "副總經理"; authFloor = "副總經理";
-            authFloorLeader = "總工程司 (幕僚長)"; authAccept = "請購單位處長"; authHost = "採購單位處長";
-            needReview = true;
+        if (procAmt <= 150000) {
+            authPlan = "請購單位經理"; authReview = "請購單位經理"; authAccept = "請購單位經理"; authHost = "無 (逕洽辦理)";
+        } else if (procAmt < 10000000) {
+            authPlan = "請購單位處長"; authReview = "請購單位處長"; authAccept = "請購單位處長"; authHost = "採購單位經理";
+        } else if (procAmt < 55000000) {
+            authPlan = "副幕僚長 (副總工程司，1,000萬~未達5,500萬)"; authReview = "副幕僚長 (副總工程司)";
+            authAccept = "請購單位處長"; authHost = "採購單位副處長";
+        } else if (procAmt < 100000000) {
+            authPlan = "幕僚長 (總工程司，5,500萬~未達1億)"; authReview = "幕僚長 (總工程司)";
+            authAccept = "請購單位處長"; authHost = "採購單位副處長";
+        } else if (procAmt < 200000000) {
+            authPlan = "副總經理"; authReview = "副總經理"; authAccept = "請購單位處長"; authHost = "採購單位副處長";
         } else {
-            authPlan = "分公司總經理"; authReview = "分公司總經理"; authFloor = "分公司總經理";
-            authFloorLeader = "副總經理"; authAccept = "幕僚長 (總工程司)"; authHost = "採購單位處長";
-            needReview = true;
+            authPlan = "總經理"; authReview = "總經理"; authAccept = "幕僚長 (總工程司)"; authHost = "採購單位處長";
+        }
+
+        if (budgetAmt <= 150000) {
+            authFloor = "請購單位經理"; authFloorLeader = "免召開"; needReview = false;
+        } else if (budgetAmt < 10000000) {
+            authFloor = "請購單位處長 (通案授權核定底價，免召開底價審議會議)"; authFloorLeader = "免召開"; needReview = false;
+        } else if (budgetAmt < 55000000) {
+            authFloor = "副幕僚長 (副總工程司，1,000萬~未達5,500萬)"; authFloorLeader = "請購單位處長"; needReview = true;
+        } else if (budgetAmt < 100000000) {
+            authFloor = "幕僚長 (總工程司，5,500萬~未達1億)"; authFloorLeader = "請購單位處長"; needReview = true;
+        } else if (budgetAmt < 200000000) {
+            authFloor = "副總經理"; authFloorLeader = "幕僚長 (總工程司)"; needReview = true;
+        } else {
+            authFloor = "總經理"; authFloorLeader = "副總經理"; needReview = true;
         }
     } else {
-        if (amt < 1500000) {
-            authPlan = "請購單位處長"; authReview = "請購單位處長"; authFloor = "請購單位處長";
-            authFloorLeader = "免召開"; authAccept = "請購單位處長"; authHost = "採購單位經理";
-        } else if (amt < 5000000) {
-            authPlan = "幕僚長"; authReview = "幕僚長"; authFloor = "幕僚長";
-            authFloorLeader = "請購單位處長"; authAccept = "幕僚長"; authHost = "採購單位副處長";
-            needReview = true;
-        } else if (amt < 10000000) {
-            authPlan = "副總經理"; authReview = "副總經理"; authFloor = "副總經理";
-            authFloorLeader = "幕僚長"; authAccept = "幕僚長"; authHost = "採購單位副處長";
-            needReview = true;
+        if (procAmt < 1500000) {
+            authPlan = "請購單位處長"; authReview = "請購單位處長"; authAccept = "請購單位處長"; authHost = "採購單位經理";
+        } else if (procAmt < 3250000) {
+            authPlan = "副幕僚長 (150萬~未達325萬)"; authReview = "副幕僚長"; authAccept = "副幕僚長 (直屬副幕僚長)"; authHost = "採購單位副處長";
+        } else if (procAmt < 5000000) {
+            authPlan = "幕僚長 (直屬幕僚長，325萬~未達500萬)"; authReview = "幕僚長 (直屬幕僚長)"; authAccept = "幕僚長 (直屬幕僚長)"; authHost = "採購單位副處長";
+        } else if (procAmt < 10000000) {
+            authPlan = (type === 'srv_car') ? "幕僚長 (直屬幕僚長，材料加工/宣導廣告專項)" : "副總經理";
+            authReview = "副總經理"; authAccept = "幕僚長 (直屬幕僚長)"; authHost = "採購單位副處長";
         } else {
-            authPlan = "分公司總經理"; authReview = "分公司總經理"; authFloor = "分公司總經理";
-            authFloorLeader = "副總經理"; authAccept = "幕僚長"; authHost = "採購單位處長";
-            needReview = true;
+            if (type === 'mat_book') authPlan = "副總經理 (物品及醫療器材專項)";
+            else if (type === 'srv_car') authPlan = "幕僚長 (直屬幕僚長，材料加工/宣導廣告專項)";
+            else authPlan = "總經理";
+            authReview = "總經理"; authAccept = "幕僚長 (直屬幕僚長)"; authHost = "採購單位處長";
+        }
+
+        if (budgetAmt < 1500000) {
+            authFloor = (type === 'srv_tech') ? "請購單位處長 (未達150萬免召開審議)" : "請購單位處長";
+            authFloorLeader = "免召開"; needReview = false;
+        } else if (budgetAmt < 3250000) {
+            authFloor = "副幕僚長 (150萬~未達325萬)"; authFloorLeader = "請購單位處長"; needReview = true;
+        } else if (budgetAmt < 5000000) {
+            authFloor = "幕僚長 (直屬幕僚長，325萬~未達500萬)"; authFloorLeader = "請購單位處長"; needReview = true;
+        } else if (budgetAmt < 10000000) {
+            authFloor = "副總經理"; authFloorLeader = "幕僚長 (直屬幕僚長)"; needReview = true;
+        } else {
+            authFloor = "總經理"; authFloorLeader = "副總經理"; needReview = true;
         }
     }
     return { authPlan, authReview, authFloor, authFloorLeader, authAccept, authHost, needReview };
 }
 
+function getModLevelByAmt(amt, modType) {
+    const chiefLabel = (modType === 'eng') ? "幕僚長 (總工程司)" : "幕僚長 (直屬幕僚長)";
+    const depChiefLabel = (modType === 'eng') ? "副幕僚長 (副總工程司，150萬~未達575萬)" : "副幕僚長 (150萬~未達575萬)";
+    if (amt <= 15000) return { approver: "請購單位經理", leader: "免召開", needReview: false };
+    if (amt < 1500000) return { approver: "請購單位處長", leader: "免召開", needReview: false };
+    if (amt < 5750000) return { approver: depChiefLabel, leader: "請購單位處長", needReview: true };
+    if (amt < 10000000) return { approver: chiefLabel + " (575萬~未達1,000萬)", leader: "請購單位處長", needReview: true };
+    if (amt < 20000000) return { approver: "副總經理", leader: chiefLabel, needReview: true };
+    return { approver: "總經理", leader: "副總經理", needReview: true };
+}
+
 function getContext() {
-    let type = 'eng', totalAmt = 0;
+    let type = 'eng', totalAmt = 0, budgetAmt = 0;
     if (currentMode === 'new') {
         type = document.getElementById('procType').value;
-        totalAmt = parseNum(document.getElementById('procBudget').value) + parseNum(document.getElementById('procExtBudget').value);
+        budgetAmt = parseNum(document.getElementById('procBudget').value);
+        totalAmt = budgetAmt + parseNum(document.getElementById('procExtBudget').value);
     } else if (currentMode === 'ext') {
         type = document.getElementById('extType').value;
-        totalAmt = parseNum(document.getElementById('extActualAmount').value);
+        budgetAmt = parseNum(document.getElementById('extActualAmount').value);
+        totalAmt = budgetAmt;
     } else {
         type = document.getElementById('modType').value;
-        totalAmt = parseNum(document.getElementById('modA').value) + Math.abs(parseNum(document.getElementById('modB').value)) + parseNum(document.getElementById('modC1').value) + parseNum(document.getElementById('modC2').value);
+        const a = parseNum(document.getElementById('modA').value);
+        const b = parseNum(document.getElementById('modB').value);
+        const c1 = parseNum(document.getElementById('modC1').value);
+        const c2 = parseNum(document.getElementById('modC2').value);
+        totalAmt = a + Math.abs(b) + c1 + c2;
+        budgetAmt = c2;
     }
 
     const scaleObj = getLegalScale(type, totalAmt);
-    const auth = getAuthMatrix(type, totalAmt);
     const isHetero = currentMode === 'new' && document.getElementById('chkHetero').checked;
     const heteroStrategy = document.getElementById('selHeteroStrategy') ? document.getElementById('selHeteroStrategy').value : '';
 
-    let needsFloor = true;
-    if (currentMode === 'mod') needsFloor = parseNum(document.getElementById('modC2').value) > 0;
-    else if (currentMode === 'ext') needsFloor = !document.getElementById('chkExtFixRate').checked;
-    else if (isHetero && (heteroStrategy === 'quasi_most_adv' || heteroStrategy === 'most_adv')) needsFloor = false;
+    let needsFloor = true, needsReview = false;
+    if (currentMode === 'mod') {
+        needsFloor = budgetAmt > 0;
+        needsReview = budgetAmt >= 1500000;
+    } else if (currentMode === 'ext') {
+        const auth = getAuthMatrix(type, totalAmt, budgetAmt);
+        needsFloor = !document.getElementById('chkExtFixRate').checked;
+        needsReview = needsFloor && auth.needReview;
+    } else {
+        const auth = getAuthMatrix(type, totalAmt, budgetAmt);
+        if (isHetero && (heteroStrategy === 'quasi_most_adv' || heteroStrategy === 'most_adv')) {
+            needsFloor = false; needsReview = false;
+        } else {
+            needsFloor = true; needsReview = auth.needReview;
+        }
+    }
 
     const isEval = isHetero || (currentMode === 'new' && type === 'srv_tech' && totalAmt >= 1500000);
 
@@ -1299,9 +1483,14 @@ function getContext() {
         isCheck: scaleObj.isCheckLevel,
         isHuge: scaleObj.isHuge,
         isEval,
-        needsReview: auth.needReview,
+        needsReview,
         needsFloor
     };
+}
+
+function setCardLink(cardId, url) {
+    const el = document.getElementById(cardId);
+    if (el && url) el.href = url;
 }
 
 function initQuest() {
@@ -1351,17 +1540,24 @@ function buildNewProcurementQuest() {
     const scaleObj = getLegalScale(type, totalProcAmount);
     const isEng = (type === 'eng');
     let tenderType = "", awardType = "";
+    let tenderLawUrl = "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030057&flno=19";
+    let awardLawUrl = "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030057&flno=52";
 
     if (isCommon) {
         tenderType = "共同供應契約電子訂購 (採購法第93條)";
         awardType = "依契約價格 / 優惠條件";
+        tenderLawUrl = "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030057&flno=93";
     } else if (totalProcAmount <= 150000) {
         tenderType = "限制性招標 (未達招標辦法第5條)";
         awardType = "逕洽廠商採購";
+        tenderLawUrl = "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030074&flno=5";
+        awardLawUrl = "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030074&flno=5";
     } else if (totalProcAmount < 1500000) {
+        tenderLawUrl = "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030057&flno=49";
         if (isHetero) {
             tenderType = "公開取得企劃書 (第49條、未達辦法第2條第1項第3款)";
             awardType = "參考最有利標精神擇符合需要者議/比價";
+            awardLawUrl = "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030074&flno=2";
         } else {
             tenderType = "公開取得報價單 (第49條、未達辦法第2條第1項第3款)";
             awardType = "最低標決標 (第52條第1項第1款)";
@@ -1371,12 +1567,15 @@ function buildNewProcurementQuest() {
             if (type === 'srv_tech' && heteroStrategy === 'quasi_most_adv') {
                 tenderType = "限制性招標-公開評選 (第22條第1項第9/10款)";
                 awardType = "準用最有利標評選優勝廠商 ➔ 依序議價 (第52條第1項第3款)";
+                tenderLawUrl = "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030057&flno=22";
             } else if (heteroStrategy === 'most_adv') {
                 tenderType = "公開招標 (第19條、第52條第1項第3款)";
                 awardType = "適用最有利標決標 (第52條第1項第3款、第56條)";
+                awardLawUrl = "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030057&flno=56";
             } else {
                 tenderType = "公開招標 (第19條、細則第64條之2)";
                 awardType = "評分及格最低標 (第52條第1項第1/2款)";
+                awardLawUrl = "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030058&flno=64-2";
             }
         } else {
             tenderType = "公開招標 (第19條)";
@@ -1384,7 +1583,7 @@ function buildNewProcurementQuest() {
         }
     }
 
-    const auth = getAuthMatrix(type, totalProcAmount);
+    const auth = getAuthMatrix(type, totalProcAmount, budget);
     document.getElementById('lblScaleTitle').innerText = "法定採購級距 (細則第6條第3款)";
     document.getElementById('resScale').innerText = scaleObj.scale;
     document.getElementById('resTenderType').innerText = tenderType;
@@ -1401,15 +1600,27 @@ function buildNewProcurementQuest() {
         ? "小額採購：免公告、免彙送"
         : (totalProcAmount >= 1500000 ? "公告金額以上：自決標日起 30 日內刊登決標公告" : "未達公告金額：定期彙送主管機關資料庫");
 
-    // 依工程處理作業參考手冊(1140206)建立 4 關（僅保留工程人員工作內容）
+    setCardLink('cardScale', 'https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030058&flno=6');
+    setCardLink('cardTender', tenderLawUrl);
+    setCardLink('cardAward', awardLawUrl);
+    setCardLink('cardReview', 'https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030057&flno=46');
+    setCardLink('cardSupervision', totalProcAmount <= 150000
+        ? 'https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030075&flno=5'
+        : (scaleObj.isCheckLevel
+            ? 'https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030057&flno=12'
+            : 'https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030057&flno=13'));
+    setCardLink('cardNotice', totalProcAmount >= 1500000
+        ? 'https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030057&flno=61'
+        : 'https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030057&flno=62');
+
     if (totalProcAmount <= 150000) {
-        // 第五級工程 / 小額採購 4 關
         questStages = [
             {
                 title: "第 1 關：預算階段（零星工程／小額請購申請）",
                 desc: `第五級工程（15萬元以下）無需成立施工預算書（手冊第29點）。由使用／管理單位或施工單位填寫零星工程（小額採購）申請單並確認法定預算額度，陳核奉准後辦理。`,
-                roleLabel: "本關核定主管",
+                roleLabel: "招標文件及預算核定人 (1140828一覽表)",
                 rolePerson: auth.authPlan,
+                authSubNote: "採購金額 15 萬元以下：工程由請購單位經理核定；非工程未達 150 萬由請購單位處長核定。",
                 notice: "不得意圖規避採購法規定而分批辦理（手冊第43點）。",
                 laws: [
                     { name: "政府採購法第47條第3項 (小額得免訂底價)", url: "#" },
@@ -1417,47 +1628,50 @@ function buildNewProcurementQuest() {
                     { name: "政府採購法施行細則第6條第3款 (採購金額計算)", url: "#" }
                 ],
                 checklist: [
-                    { text: "填寫零星工程(小額採購)申請單／請購單並確認預算科目" },
-                    { text: "確認廠商報價合理性與市場行情，擬具小額採購簽陳核" },
-                    { text: "若涉及建物報廢拆除或整修，先行會勘估算有價工程廢料（手冊第66點）" }
+                    { text: "填寫零星工程(小額採購)申請單／請購單並確認預算科目", docs: ["預算籌款簽", "現金支出預算明細表"] },
+                    { text: "確認廠商報價合理性與市場行情，擬具小額採購簽陳核", docs: ["小額採購簽"] },
+                    { text: "若涉及建物報廢拆除或整修，先行會勘估算有價工程廢料（手冊第66點）", docs: ["會勘簽到單"] }
                 ]
             },
             {
                 title: "第 2 關：發包階段（逕洽廠商與交付承攬）",
                 desc: `奉核後逕洽符合需求之廠商訂購／施作，得視需要訂立交付承攬文件（手冊第45點），並於開工前完成職安衛告知。`,
-                roleLabel: "辦理與核定主管",
-                rolePerson: auth.authPlan,
+                roleLabel: "底價核定人 (1140828一覽表)",
+                rolePerson: auth.authFloor,
+                authSubNote: "小額採購得免訂底價、免召開底價審議小組。",
                 notice: "交付承攬前應向廠商告知工作環境、危害因素及安全衛生應採取措施（手冊第57點）。",
                 laws: [
                     { name: "政府採購法第18條第4項 (限制性招標)", url: "#" },
                     { name: "中央機關未達公告金額採購招標辦法第5條", url: "#" }
                 ],
                 checklist: [
-                    { text: "洽定廠商報價、規格、工期及施作地點並交付承攬" },
-                    { text: "完成開工前廠商職安衛告知（承諾書、面談紀錄、危害因素告知單）" }
+                    { text: "洽定廠商報價、規格、工期及施作地點並交付承攬", docs: ["小額採購簽(發包)"] },
+                    { text: "完成開工前廠商職安衛告知（承諾書、面談紀錄、危害因素告知單）", docs: ["職安三書(承諾書、面談紀錄、危害因素告知單)"] }
                 ]
             },
             {
                 title: "第 3 關：履約階段（現場施工管控與工安巡查）",
                 desc: `施工單位依約督導廠商施作進度、現場工安及品質查證，並留存施工前中後照片及紀錄。`,
-                roleLabel: "履約管理人員",
-                rolePerson: "施工單位承辦人",
+                roleLabel: "履約管理與請款核定 (1140828一覽表)",
+                rolePerson: "施工單位承辦人 / 請購單位處長 (請款核定)",
+                authSubNote: "說明第6點：請款作業由請購單位之一級主管（處長）層級核定。",
                 notice: "工程廢料如有載離原地，應記錄日期、種類、數量、車號及收受機構並保留三年（手冊第67點）。",
                 laws: [
                     { name: "政府採購法第70條 (工程及採購品質管制)", url: "#" },
                     { name: "政府採購法第70條之1 (職業安全衛生管理)", url: "#" }
                 ],
                 checklist: [
-                    { text: "督導廠商依約如期施作，落實工地安全衛生巡查" },
-                    { text: "留存施工前、中、後佐證照片及數量清點紀錄" },
+                    { text: "督導廠商依約如期施作，落實工地安全衛生巡查", docs: ["施工查證紀錄表", "安全衛生訪查表"] },
+                    { text: "留存施工前、中、後佐證照片及數量清點紀錄", docs: ["缺失改善照片說明表"] },
                     { text: "確認工程廢料妥善處理（再使用或變賣繳款）" }
                 ]
             },
             {
                 title: "第 4 關：驗收階段（派驗、查驗與報銷歸檔）",
                 desc: `完工後填寫零星工程完工回報單及派驗單，派員完成實質查驗驗收，免開立結算驗收證明書（採購法細則第90條），檢附發票與單據送會計處結報付款。`,
-                roleLabel: "驗收與核銷主管",
+                roleLabel: "分段查驗、驗收核派及決算核准 (1140828一覽表)",
                 rolePerson: auth.authAccept,
+                authSubNote: "說明第7點：決算書核准層級比照分段查驗及驗收核派層級辦理。",
                 notice: "第五級工程驗收免派主計、政風監辦，於接到請款單據後15日內完成結報付款（手冊第76、84點）。",
                 laws: [
                     { name: "政府採購法第71條 (驗收規定)", url: "#" },
@@ -1465,7 +1679,7 @@ function buildNewProcurementQuest() {
                     { name: "中央機關未達公告金額採購監辦辦法第5條", url: "#" }
                 ],
                 checklist: [
-                    { text: "填寫零星工程完工回報單與派驗單，現場完成查驗驗收並簽章" },
+                    { text: "填寫零星工程完工回報單與派驗單，現場完成查驗驗收並簽章", docs: isEng ? ["零星工程完工回報單 (維)", "零星工程派驗單"] : ["結算明細表(1式5份)"] },
                     { text: "核對廠商統一發票／收據及完工照片，辦理黏貼憑證送會計處撥款" },
                     { text: "整理案卷資料並歸檔結案" }
                 ]
@@ -1474,14 +1688,13 @@ function buildNewProcurementQuest() {
         return;
     }
 
-    // 第四級以上工程 / 公告金額以上 4 關 (完整對應手冊規定，去除採購單位內部程序)
     let chk1 = [
-        { text: "確認法定預算額度（不敷時依規定完成調整容納程序），並於工程資訊管理系統分配各月可用預算（手冊第6、16點）" },
-        { text: "實地勘測、進行地下管線查詢（手冊第18點）及辦理生態檢核自評（手冊第9點）" }
+        { text: "確認法定預算額度（不敷時依規定完成調整容納程序），並於工程資訊管理系統分配各月可用預算（手冊第6、16點）", docs: ["會計處同意調整容納並新增基金中心", "預算籌款簽", "現金支出預算明細表", "預估現金動支預算申請表"] },
+        { text: "實地勘測、進行地下管線查詢（手冊第18點）及辦理生態檢核自評（手冊第9點）", docs: isEng ? ["港埠工程生態檢核自評表"] : [] }
     ];
     if (isEng) {
-        chk1.push({ text: "以 PCCES 軟體編製施工預算書（編碼正確率≧45%、綱要正確率≧75%）、數量計算書、施工圖說及施工規範（手冊第20、26點）" });
-        chk1.push({ text: "納入「交通、安衛、環保施工說明書」與職安衛扣款標準，並量化編列安全衛生費用（手冊第23點）" });
+        chk1.push({ text: "以 PCCES 軟體編製施工預算書（編碼正確率≧45%、綱要正確率≧75%）、數量計算書、施工圖說及施工規範（手冊第20、26點）", docs: ["施工預算書(含總表、單價明細表等)", "工程數量計算表", "工程期程進度表範例", "進度管控里程碑", "施工說明書(範例)"] });
+        chk1.push({ text: "納入「交通、安衛、環保施工說明書」與職安衛扣款標準，並量化編列安全衛生費用（手冊第23點）", docs: ["交通、安衛、環保施工說明書"] });
         chk1.push({ text: "檢討自動化及預鑄化規劃設計可行性（除浚挖工程外，評選案占比5%~20%）（手冊第20之一點）" });
         chk1.push({ text: "審查技術規格無綁標（必要時註明「或同等品」）並取得設計廠商無綁標切結書（手冊第24點）" });
         if (totalProcAmount >= 1500000) {
@@ -1491,64 +1704,70 @@ function buildNewProcurementQuest() {
             chk1.push({ text: "第一級工程：施工預算書訂定工程預付款額度，並於招標文件規範開工前提報「先期施工計畫」（手冊第21、28點）" });
         }
     } else {
-        chk1.push({ text: "編製工作預算書、需求說明書、詳細價目表及單價分析表（手冊第26、87點）" });
+        chk1.push({ text: "編製工作預算書、需求說明書、詳細價目表及單價分析表（手冊第26、87點）", docs: ["現金支出預算明細表"] });
     }
     if (scaleObj.isHuge) {
         chk1.unshift({ text: isEng ? "巨額工程（2億元以上）：依法成立「採購工作及審查小組」（採購法第11條之1、手冊第33點）" : "巨額採購：視需要成立「採購工作及審查小組」（採購法第11條之1）" });
         chk1.unshift({ text: "簽奉核准「巨額採購使用情形及效益分析」（手冊第17點）" });
     }
-    chk1.push({ text: "若涉及建物報廢拆除或整修，邀集相關單位會勘估算有價工程廢料並簽報核定（併案招標者殘值不隨標比調整、不得收支坐抵）（手冊第66~68之二點）" });
-    chk1.push({ text: "施工／工作預算書會簽會計處並陳報權責主管核定（請購簽一併敘明含擴充之採購金額）（手冊第4、17、25點）" });
+    chk1.push({ text: "若涉及建物報廢拆除或整修，邀集相關單位會勘估算有價工程廢料並簽報核定（併案招標者殘值不隨標比調整、不得收支坐抵）（手冊第66~68之二點）", docs: ["會勘簽到單(通用)"] });
+    chk1.push({ text: "施工／工作預算書會簽會計處並陳報權責主管核定（請購簽一併敘明含擴充之採購金額）（手冊第4、17、25點）", docs: ["採購法源、招標方式簽呈(範例)"] });
 
     let chk2 = [];
     if (scaleObj.isCheckLevel) {
         chk2.push({ text: "查核金額以上：公告招標前辦理招標文件「公開閱覽」（電子化不得少於5日曆天，意見送達至少3日）並公開研議處理廠商／民眾意見（手冊第34點、1150701要點）" });
     }
-    chk2.push({ text: "訂定投標須知中涉及工程設計需求、廠商資格（營造業等級造價限額）及權責分工表，填具「採購案件移辦單」移採購單位辦理招標（手冊第37、39、40點）" });
+    chk2.push({
+        text: "訂定投標須知中涉及工程設計需求、廠商資格（營造業等級造價限額）及權責分工表，填具「採購案件移辦單」移採購單位辦理招標（手冊第37、39、40點）",
+        docs: isEng ? ["採購招標文件自我檢核表(109.09定稿版)", "電子招標文件清單", "公共工程施工階段契約約定權責分工表", "招標投標及契約文件", "切結書"] : ["採購招標文件自我檢核表(109.09定稿版)", "電子招標文件清單", "招標投標及契約文件", "切結書"]
+    });
     if (isHetero || type === 'srv_tech') {
-        chk2.push({ text: "評選／審查案件：擬定評選須知與評分表（密件），簽報評選委員建議名單並成立工作小組研擬初審意見書" });
+        chk2.push({ text: "評選／審查案件：擬定評選須知與評分表（密件），簽報評選委員建議名單並成立工作小組研擬初審意見書", docs: ["評分表V1", "採購評審委員切結書X5", "評審總表X2", "評選會議簡報0828(改後)"] });
     }
     if (!(isHetero && (heteroStrategy === 'quasi_most_adv' || heteroStrategy === 'most_adv'))) {
-        chk2.push({ text: "開標前備妥預估底價單、單價分析表及市價調查表陳核（達審議門檻者提報底價審議小組審議）（手冊第41點）" });
+        chk2.push({
+            text: "開標前備妥預估底價單、單價分析表及市價調查表陳核（達審議門檻者提報底價審議小組審議）（手冊第41點）",
+            docs: auth.needReview ? ["底價審議會議資料", "底價審議會議資料報告(預估金額及分析)", "底價單及底價封套", "底價分析表", "購案市價調查表"] : ["底價單及底價封套", "底價分析表", "購案市價調查表"]
+        });
     }
     if (isEng) {
-        chk2.push({ text: "決標前完成「監造計畫」核定（自辦或委外監造均適用），俾決標後函送施工廠商參據（手冊第20、48、54點）" });
-        chk2.push({ text: "決標後辦理契約單價調整（安全衛生、空污及噪音防制費不得調低於底價），二級以上工程上傳調價後 PCCES 檔至工程資訊管理系統（手冊第47、93點）" });
+        chk2.push({ text: "決標前完成「監造計畫」核定（自辦或委外監造均適用），俾決標後函送施工廠商參據（手冊第20、48、54點）", docs: ["監造計畫書審查表", "監造計畫製作綱要"] });
+        chk2.push({ text: "決標後辦理契約單價調整（安全衛生、空污及噪音防制費不得調低於底價），二級以上工程上傳調價後 PCCES 檔至工程資訊管理系統（手冊第47、93點）", docs: ["契約單價調整協議書"] });
     } else {
-        chk2.push({ text: "決標後配合辦理契約書校對、契約單價調整及分送相關單位（手冊第45、47點）" });
+        chk2.push({ text: "決標後配合辦理契約書校對、契約單價調整及分送相關單位（手冊第45、47點）", docs: ["契約單價調整協議書"] });
     }
 
     let chk3 = [];
     if (isEng) {
-        chk3.push({ text: "決標後通知監造單位展開監造工作（副知施工廠商），並至公司「工程資訊管理系統」及工程會「標案管理系統」成立標案資訊（手冊第48、58點）" });
-        chk3.push({ text: "開工前辦理：廠商函報開工、開工前協調會、地下管線會勘、職安會談（職安三書）、繳交空污費、工程告示牌張貼全民督工 QR Code（手冊第48、49、53、57點）" });
-        chk3.push({ text: "審查核定廠商提送之施工計畫（一級工程含先期施工計畫）、品質計畫、安衛計畫、交維計畫、餘土／逕流廢水計畫及工程保險單（手冊第48、52、54點）" });
-        chk3.push({ text: "督導監造報表與施工日誌按日填報（第三級以上每週上傳監造報表），並辦理每週至少1次施工品質查證（填具施工品質查證紀錄表）及隱蔽部分品質抽查（手冊第50、51、56點）" });
-        chk3.push({ text: "定期辦理進度填報（每月5日前填報工程會系統、每月10日前填報公司系統）及估驗計價審查（15日內審核、請款15日內付款）（手冊第58、84點）" });
+        chk3.push({ text: "決標後通知監造單位展開監造工作（副知施工廠商），並至公司「工程資訊管理系統」及工程會「標案管理系統」成立標案資訊（手冊第48、58點）", docs: ["通知承攬廠商監造作業單位", "監造單位現場人員登錄表", "品管人員登錄表"] });
+        chk3.push({ text: "開工前辦理：廠商函報開工、開工前協調會、地下管線會勘、職安會談（職安三書）、專任工程人員及工地主任切結書（切結書3、4）、繳交空污費、工程告示牌張貼全民督工 QR Code（手冊第48、49、53、57點）", docs: ["開工報告", "函請廠商開工前辦理相關事宜函", "施工前協調說明會_會議記錄格式", "職安三書(承諾書、面談紀錄、危害因素告知單)", "切結書", "基隆市營建工程空氣污染防制費結算暨工程規模異動申報表"] });
+        chk3.push({ text: "審查核定廠商提送之施工計畫（一級工程含先期施工計畫）、品質計畫、安衛計畫、交維計畫、餘土／逕流廢水計畫及工程保險單（手冊第48、52、54點）", docs: ["整體施工計畫書審查表", "整體品質計畫書審查表", "安全衛生管理計畫書審查表", "營造綜合保險審查表(103.04.18)", "保險便簽範例"] });
+        chk3.push({ text: "督導監造報表與施工日誌按日填報（第三級以上每週上傳監造報表），並辦理每週至少1次施工品質查證（填具施工品質查證紀錄表）及隱蔽部分品質抽查（手冊第50、51、56點）", docs: ["監造(日)報表", "公共工程施工日誌", "施工查證紀錄表", "安全衛生訪查表"] });
+        chk3.push({ text: "定期辦理進度填報（每月5日前填報工程會系統、每月10日前填報公司系統）及估驗計價審查（15日內審核、請款15日內付款）（手冊第58、84點）", docs: ["工程估驗計價表及明細表", "估驗公文", "工程施工執行情形資料表"] });
         chk3.push({ text: "若有工程廢料載離原地，記錄日期、種類、數量、車號及收受機構並保留3年；變賣所得依規定繳款開立發票（手冊第67、69點）" });
-        chk3.push({ text: "如有變更設計，應於竣工前召開專案檢討會議並完成變更設計預算書陳核，同步檢視保險與履約保證金額度及期限（手冊第60、65、70點）" });
+        chk3.push({ text: "如有變更設計，應於竣工前召開專案檢討會議並完成變更設計預算書陳核，同步檢視保險與履約保證金額度及期限（手冊第60、65、70點）", docs: ["契約變更前簽認會議 會議紀錄", "契約變更預算書表", "契約變更簽"] });
     } else {
-        chk3.push({ text: "督導得標廠商依契約期程繳交工作計畫書、專業責任保險單（技術服務適用）及各期成果報告" });
-        chk3.push({ text: "定期召開工作協調會議、審查各期成果並於15日內完成階段估驗審核與付款（手冊第84點）" });
-        chk3.push({ text: "如涉履約爭議，依多元爭議處理機制辦理（成立採購工作及審查小組、調解、爭議處理小組等）（手冊第90、91點）" });
+        chk3.push({ text: "督導得標廠商依契約期程繳交工作計畫書、專業責任保險單（技術服務適用）及各期成果報告", docs: type === 'srv_tech' ? ["專業責任保險審查表", "保險便簽範例"] : ["保險便簽範例"] });
+        chk3.push({ text: "定期召開工作協調會議、審查各期成果並於15日內完成階段估驗審核與付款（手冊第84點）", docs: ["估驗公文", "會勘簽到單"] });
+        chk3.push({ text: "如涉履約爭議，依多元爭議處理機制辦理（成立採購工作及審查小組、調解、爭議處理小組等）（手冊第90、91點）", docs: ["履約爭議擬請成立「採購工作及審查小組」協助處理簽"] });
     }
 
     let chk4 = [];
     if (isEng) {
-        chk4.push({ text: "收到廠商書面竣工通知之日起7日內，會同監造單位及廠商核對竣工項目及數量，作成竣工確認紀錄（手冊第71點）" });
-        chk4.push({ text: "審查監造單位提送之竣工圖表、結算明細表、竣工報告、停工天數計算表、晴雨表等，填寫工程驗收申請單報請核派驗收人員（手冊第71、72點）" });
+        chk4.push({ text: "收到廠商書面竣工通知之日起7日內，會同監造單位及廠商核對竣工項目及數量，作成竣工確認紀錄（手冊第71點）", docs: ["竣工確認紀錄(1份)", "竣工報告(1式5份)"] });
+        chk4.push({ text: "審查監造單位提送之竣工圖表、結算明細表、竣工報告、停工天數計算表、晴雨表等，填寫工程驗收申請單報請核派驗收人員（手冊第71、72點）", docs: ["驗收通知單(1份)", "結算明細表(1式5份)", "晴雨表", "日曆(工作)天計算表"] });
         if (scaleObj.engGradeNum === 1) {
-            chk4.push({ text: "第一級工程：收受全部資料30日內辦理初驗並作成初驗紀錄；初驗合格後20日內辦理正式驗收（營造業專任工程人員及工地主任應到場簽章）（手冊第72、73、79點）" });
+            chk4.push({ text: "第一級工程：收受全部資料30日內辦理初驗並作成初驗紀錄；初驗合格後20日內辦理正式驗收（營造業專任工程人員及工地主任應到場簽章）（手冊第72、73、79點）", docs: ["驗收(初驗)紀錄(1份)", "延後報驗簽"] });
         } else {
-            chk4.push({ text: "無初驗程序工程：收受全部資料30日內辦理正式驗收並作成驗收紀錄（營造業專任工程人員及工地主任應到場簽章）（手冊第72、79點）" });
+            chk4.push({ text: "無初驗程序工程：收受全部資料30日內辦理正式驗收並作成驗收紀錄（營造業專任工程人員及工地主任應到場簽章）（手冊第72、79點）", docs: ["驗收(初驗)紀錄(1份)", "延後報驗簽"] });
         }
-        chk4.push({ text: "驗收完畢後15日內填具「結算驗收證明書」及結算明細表；確認廠商辦妥退料、繳還通行證、申領使用執照（建築）及繳交保固保證金後，辦理末期款付款（手冊第80、82、84點）" });
-        chk4.push({ text: "自核發結算驗收證明書起30日內於 SAP 編製「採購決算書」與明細表陳核結案；決算後20日內至 SAP 及 BPM 辦理財產登帳並通知使用單位接管（手冊第81、85、86點）" });
-        chk4.push({ text: "竣工後3個月內將設計圖、施工說明書、竣工圖（pdf、dwg檔，含地下管線支距測量標示）上傳至工程資訊管理系統（手冊第92、93點）" });
+        chk4.push({ text: "驗收完畢後15日內填具「結算驗收證明書」及結算明細表；確認廠商辦妥退料、繳還通行證、申領使用執照（建築）及繳交保固保證金後，辦理末期款付款（手冊第80、82、84點）", docs: ["結算驗收證明書(1式5份)", "工程保固切結書(1式3份)", "工程履約或保固保證金發還通知單(1份)", "退還履約保證金簽"] });
+        chk4.push({ text: "自核發結算驗收證明書起30日內於 SAP 編製「採購決算書」與明細表陳核結案；決算後20日內至 SAP 及 BPM 辦理財產登帳並通知使用單位接管（手冊第81、85、86點）", docs: ["延後決算簽"] });
+        chk4.push({ text: "竣工後3個月內將設計圖、施工說明書、竣工圖（pdf、dwg檔，含地下管線支距測量標示）上傳至工程資訊管理系統（手冊第92、93點）", docs: ["竣工圖目錄圖籤(A1或A3)", "竣工圖內頁圖籤(A1或A3)"] });
     } else {
-        chk4.push({ text: "審查廠商提送之期末成果報告與結算資料，於30日內辦理驗收並作成驗收紀錄（手冊第72點）" });
-        chk4.push({ text: "驗收完畢後15日內填發結算驗收證明書，並於接到請款單據後15日內辦理尾款結報付款（手冊第80、84點）" });
-        chk4.push({ text: "完成驗收付款後1個月內（核發結算證明書起30日內）於 SAP 完成採購決算作業並歸檔結案（手冊第85、86點）" });
+        chk4.push({ text: "審查廠商提送之期末成果報告與結算資料，於30日內辦理驗收並作成驗收紀錄（手冊第72點）", docs: ["驗收通知單(1份)", "驗收(初驗)紀錄(1份)"] });
+        chk4.push({ text: "驗收完畢後15日內填發結算驗收證明書，並於接到請款單據後15日內辦理尾款結報付款（手冊第80、84點）", docs: ["結算驗收證明書(1式5份)", "結算明細表(1式5份)", "工程履約或保固保證金發還通知單(1份)"] });
+        chk4.push({ text: "完成驗收付款後1個月內（核發結算證明書起30日內）於 SAP 完成採購決算作業並歸檔結案（手冊第85、86點）", docs: ["延後決算簽"] });
     }
 
     let laws1 = [
@@ -1586,8 +1805,11 @@ function buildNewProcurementQuest() {
         {
             title: "第 1 關：預算階段（規劃設計與預算書陳核）",
             desc: `工程人員辦理現況勘測、管線查詢、設計圖說與施工／工作預算書編製（本次預算 $${formatNum(budget)} 元，全案採購金額 $${formatNum(totalProcAmount)} 元），經會計處審核後陳報權責主管核定。`,
-            roleLabel: "預算書與採購金額核定人",
+            roleLabel: "招標文件及預算核定人 (1140828一覽表，依採購金額認定)",
             rolePerson: auth.authPlan,
+            authSubNote: isEng
+                ? "工程採購幕僚長統一由總工程司核定（1,000萬~未達5,500萬由副幕僚長核定；5,500萬~未達1億由幕僚長核定）。"
+                : "財物及勞務幕僚長由請購單位直屬幕僚長核定（150萬~未達325萬由副幕僚長核定；325萬~未達500萬由幕僚長核定）。",
             notice: scaleObj.isHuge
                 ? (isEng ? "巨額工程（2億元以上）：依法應成立「採購工作及審查小組」（採購法第11條之1、手冊第33點）並簽核巨額效益分析！" : "巨額採購：辦理前應簽核巨額效益分析，並得視需要成立採購工作及審查小組。")
                 : (scaleObj.isCheckLevel ? "查核金額以上：應於公告招標前辦理公開閱覽，第一級工程預算書須訂定預付款額度並規範先期施工計畫（手冊第21、28、34點）。" : "施工預算書應以 PCCES 編製並符合編碼正確率45%、綱要正確率75%（手冊第20點）。"),
@@ -1597,8 +1819,11 @@ function buildNewProcurementQuest() {
         {
             title: "第 2 關：發包階段（公開閱覽、移辦招標與底價／評選配合）",
             desc: `刪除純採購開標行政程序，本關聚焦工程人員於發包階段應辦事項：招標文件技術需求／公開閱覽意見研議、移辦單移送、預估底價分析、評選工作小組初審，以及決標後契約單價調整與調價後 PCCES 檔上傳。`,
-            roleLabel: "底價核定人 / 底價審議小組",
-            rolePerson: (isHetero && (heteroStrategy === 'quasi_most_adv' || heteroStrategy === 'most_adv')) ? "原則不訂底價 (最有利標/公開評選)" : auth.authFloor,
+            roleLabel: "底價核定人 / 評選結果核定 (1140828一覽表)",
+            rolePerson: (isHetero && (heteroStrategy === 'quasi_most_adv' || heteroStrategy === 'most_adv'))
+                ? `原則不訂底價｜評選結果核定：${auth.authReview}`
+                : `底價核定(依預算)：${auth.authFloor}${isHetero ? ` ｜ 審查結果核定：${auth.authReview}` : ''}`,
+            authSubNote: `底價核定以「預算金額 ($${formatNum(budget)})」為認定標準；評選/審查結果核定以「採購金額 ($${formatNum(totalProcAmount)})」為認定標準。`,
             notice: auth.needReview ? `需召開底價審議小組（召集人：${auth.authFloorLeader}）；決標後安衛、空污及噪音防制費不得調低於底價（手冊第47點）。` : "決標後二級以上工程應上傳調價後 PCCES 檔至工程資訊管理系統（手冊第93點）。",
             laws: laws2,
             checklist: chk2
@@ -1606,8 +1831,9 @@ function buildNewProcurementQuest() {
         {
             title: "第 3 關：履約階段（開工準備、施工品管查證與計價變更）",
             desc: `辦理開工前協調會與職安會談、審查各項施工與品質計畫書、落實每週至少1次施工品質查證、按日填報監造報表／施工日誌、每月定期系統填報及估驗計價（手冊陸、柒、捌章）。`,
-            roleLabel: "履約管理主管",
-            rolePerson: auth.authAccept,
+            roleLabel: "分段查驗核派 / 請款核定主管 (1140828一覽表)",
+            rolePerson: `分段查驗核派：${auth.authAccept} ｜ 請款核定：請購單位處長`,
+            authSubNote: "說明第6點：請款作業由請購單位之一級主管（處長）層級核定。",
             notice: "第三級以上工程每月5日前填報工程會標案系統、每月10日前填報公司工程資訊管理系統；變更設計須於竣工前完成預算書陳核（手冊第58、70點）。",
             laws: laws3,
             checklist: chk3
@@ -1615,8 +1841,9 @@ function buildNewProcurementQuest() {
         {
             title: "第 4 關：驗收階段（竣工確認、驗收結算、決算與財產登帳）",
             desc: `依手冊玖、拾、拾參章辦理竣工7日內確認、報驗及初驗／正式驗收、15日內填發結算驗收證明書、30日內完成採購決算、20日內辦理財產登帳，並於竣工後3個月內上傳設計／竣工圖電子檔。`,
-            roleLabel: "驗收核派 / 決算書核准主管",
+            roleLabel: "驗收核派 / 決算書核准主管 (1140828一覽表)",
             rolePerson: auth.authAccept,
+            authSubNote: "說明第7點：決算書核准層級比照分段查驗及驗收核派層級辦理。",
             notice: scaleObj.engGradeNum === 1
                 ? "第一級工程須先辦理初驗（30日內），初驗合格後20日內辦理正式驗收；有特殊情形須延期者應簽奉核准（手冊第72、73點）。"
                 : "驗收完畢15日內填發結算驗收證明書，核發後30日內完成全部工程決算、決算後20日內辦理財產登帳（手冊第80、86點）。",
@@ -1634,7 +1861,7 @@ function buildExtensionQuest() {
     const isFixRate = document.getElementById('chkExtFixRate').checked;
 
     const scaleObj = getLegalScale(type, origProcTotal);
-    const auth = getAuthMatrix(type, actualAmt);
+    const auth = getAuthMatrix(type, actualAmt, actualAmt);
 
     document.getElementById('lblScaleTitle').innerText = "擴充法源依據 (採購法第22條第1項第7款)";
     document.getElementById('resScale').innerText = `原案屬：${scaleObj.scale} (本次擴充:$${formatNum(actualAmt)})`;
@@ -1644,12 +1871,24 @@ function buildExtensionQuest() {
     document.getElementById('resSupervision').innerText = scaleObj.isCheckLevel ? "原案屬查核金額以上：報請交通部監辦/備查" : "機關主會計及政風單位會同監辦";
     document.getElementById('resNotice').innerText = origProcTotal >= 1500000 ? "原案達公告金額以上：自決標日起 30 日內刊登決標公告" : "原案未達公告金額：辦理定期彙送";
 
+    setCardLink('cardScale', 'https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030058&flno=6');
+    setCardLink('cardTender', 'https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030057&flno=22');
+    setCardLink('cardAward', 'https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030057&flno=52');
+    setCardLink('cardReview', 'https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030057&flno=46');
+    setCardLink('cardSupervision', scaleObj.isCheckLevel
+        ? 'https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030057&flno=12'
+        : 'https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030057&flno=13');
+    setCardLink('cardNotice', origProcTotal >= 1500000
+        ? 'https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030057&flno=61'
+        : 'https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030057&flno=62');
+
     questStages = [
         {
             title: "第 1 關：預算階段（後續擴充預算與簽陳核定）",
             desc: `審查確認廠商無採購法第103條第1項拒絕往來情事，敘明原契約案號（原採購金額 $${formatNum(origProcTotal)} 元）、擴充法條及本次擴充預算 $${formatNum(actualAmt)} 元，編製擴充預算明細陳核。`,
-            roleLabel: "本次擴充預算核定人",
+            roleLabel: "本次擴充預算核定人 (1140828一覽表)",
             rolePerson: auth.authPlan,
+            authSubNote: "依本次實際擴充金額對照權責金額核准一覽表認定核定層級。",
             notice: isInTender ? "原招標公告及契約已預先載明擴充期間、金額或數量上限，且未逾保留額度。" : "未載明者須檢討採購法第22條第1項第4款專案簽准。",
             laws: [
                 { name: "政府採購法第22條第1項第7款 (原有採購後續擴充)", url: "#" },
@@ -1658,53 +1897,56 @@ function buildExtensionQuest() {
             checklist: [
                 { text: "查詢確認廠商無政府採購法第103條第1項停權情事（手冊第59點）" },
                 { text: "檢附原招標公告與契約佐證（載明擴充期間與上限）並編製擴充預算明細" },
-                { text: "簽陳權責主管核准辦理後續擴充" }
+                { text: "簽陳權責主管核准辦理後續擴充", docs: ["後續擴充簽陳範本_1", "後續擴充公文"] }
             ]
         },
         {
             title: "第 2 關：發包階段（底價研提與擴充協議書簽署）",
             desc: isFixRate ? "依原契約單價／固定費率擴充免另訂底價，配合採購單位辦理議價程序並簽署後續擴充協議書。" : `針對本次擴充預算 $${formatNum(actualAmt)} 元提出預估底價及分析陳報核定，配合議價決標後簽署協議書。`,
-            roleLabel: "底價核定人",
+            roleLabel: "底價核定人 (1140828一覽表)",
             rolePerson: isFixRate ? "免訂底價 (依原單價)" : auth.authFloor,
+            authSubNote: isFixRate ? "免召開底價審議小組。" : (auth.needReview ? `需召開底價審議小組（召集人：${auth.authFloorLeader}）。` : "免召開底價審議小組。"),
             notice: isFixRate ? "依原單價擴充免訂底價，惟限制性招標議價程序仍應配合辦理。" : (auth.needReview ? `需召開底價審議小組（召集人：${auth.authFloorLeader}）` : "免召開底價審議小組"),
             laws: [
                 { name: "政府採購法第46條 (底價訂定原則)", url: "#" },
                 { name: "政府採購法施行細則第54條 (限制性招標底價訂定)", url: "#" }
             ],
             checklist: [
-                { text: "確認計價方式（原單價或另訂單價）並備妥預估底價單（需訂底價者）" },
-                { text: "議價決標後辦理後續擴充協議書簽署及確認保證金／保險額度與效期" }
+                { text: "確認計價方式（原單價或另訂單價）並備妥預估底價單（需訂底價者）", docs: isFixRate ? [] : ["底價單及底價封套", "底價分析表", "購案市價調查表"] },
+                { text: "議價決標後辦理後續擴充協議書簽署及確認保證金／保險額度與效期", docs: ["契約單價調整協議書"] }
             ]
         },
         {
             title: "第 3 關：履約階段（擴充工項施工品管與計價）",
             desc: `依後續擴充協議書督導廠商執行履約、辦理品質查證、監造報表／施工日誌填報、系統進度更新及估驗計價。`,
-            roleLabel: "履約管理主管",
-            rolePerson: auth.authAccept,
+            roleLabel: "分段查驗核派 / 請款核定主管 (1140828一覽表)",
+            rolePerson: `分段查驗：${auth.authAccept} ｜ 請款核定：請購單位處長`,
+            authSubNote: "請款作業由請購單位一級主管（處長）核定。",
             notice: "確實核對工程保險及履約保證金有效期是否涵蓋擴充履約期間。",
             laws: [
                 { name: "政府採購法第63條 (採購契約要項)", url: "#" },
                 { name: "政府採購法第70條 (工程品質管制)", url: "#" }
             ],
             checklist: [
-                { text: "落實擴充工項進度管控、現場品質查證及工安督導" },
-                { text: "按期辦理估驗計價審核（15日內審核、15日內付款）" }
+                { text: "落實擴充工項進度管控、現場品質查證及工安督導", docs: type === 'eng' ? ["施工查證紀錄表", "安全衛生訪查表"] : [] },
+                { text: "按期辦理估驗計價審核（15日內審核、15日內付款）", docs: type === 'eng' ? ["工程估驗計價表及明細表", "估驗公文"] : ["估驗公文"] }
             ]
         },
         {
             title: "第 4 關：驗收階段（竣工驗收、決算與財產登帳）",
             desc: `完工後7日內辦理竣工確認，30日內辦理正式驗收，驗收合格後15日內填發結算驗收證明書，30日內完成決算並辦理財產登帳。`,
-            roleLabel: "驗收核派 / 決算書核准主管",
+            roleLabel: "驗收核派 / 決算書核准主管 (1140828一覽表)",
             rolePerson: auth.authAccept,
+            authSubNote: "決算書核准層級比照分段查驗及驗收核派層級辦理。",
             notice: "驗收完畢15日內出具結算驗收證明書，核發後30日內完成決算作業（手冊第80、86點）。",
             laws: [
                 { name: "政府採購法第71條 (驗收規定)", url: "#" },
                 { name: "政府採購法施行細則第92條至第101條", url: "#" }
             ],
             checklist: [
-                { text: "收到竣工通知7日內辦理竣工確認並檢附相關資料報驗" },
-                { text: "辦理正式驗收作成紀錄並於15日內填發結算驗收證明書" },
-                { text: "完成尾款付款、SAP 採購決算書編製及財產登帳歸檔" }
+                { text: "收到竣工通知7日內辦理竣工確認並檢附相關資料報驗", docs: type === 'eng' ? ["竣工確認紀錄(1份)", "竣工報告(1式5份)", "驗收通知單(1份)"] : ["驗收通知單(1份)"] },
+                { text: "辦理正式驗收作成紀錄並於15日內填發結算驗收證明書", docs: ["驗收(初驗)紀錄(1份)", "結算驗收證明書(1式5份)", "結算明細表(1式5份)"] },
+                { text: "完成尾款付款、SAP 採購決算書編製及財產登帳歸檔", docs: ["工程履約或保固保證金發還通知單(1份)", "延後決算簽"] }
             ]
         }
     ];
@@ -1756,39 +1998,50 @@ function buildModificationQuest() {
     }
     document.getElementById('txtModNotice').innerText = noticeText;
 
+    const signLvl = getModLevelByAmt(totalAccum, modType);
+    const budgetLvl = getModLevelByAmt(Math.abs(totalNet), modType);
+    const floorLvl = getModLevelByAmt(c2, modType);
+    const finalContractAmt = origContractAmt + prevAddedAmt + totalNet;
+    const authAccept = getAuthMatrix(modType, Math.max(origContractAmt, finalContractAmt)).authAccept;
+
     document.getElementById('lblScaleTitle').innerText = "契約變更級距 (加減價規定一覽表)";
     document.getElementById('resScale').innerText = `累計金額：$${formatNum(totalAccum)} 元 (淨額:$${formatNum(totalNet)})`;
     document.getElementById('resTenderType').innerText = modType === 'eng'
         ? (is50Pass ? "限制性招標 (第22條第1項第6款)" : "【警示】已逾50%上限！")
         : "限制性招標 (第22條第1項第4款)";
     document.getElementById('resAwardType').innerText = c2 > 0 ? `新工項議價 (C2預估:$${formatNum(c2)})` : "原工項依原契約單價計列";
-
-    let authSign = "", authFloor = "", authLeader = "", needReview = false;
-    if (totalAccum <= 15000) { authSign = "請購單位經理"; authFloor = "請購單位處長"; authLeader = "免召開"; }
-    else if (totalAccum < 1500000) { authSign = "請購單位處長"; authFloor = "請購單位處長"; authLeader = "免召開"; }
-    else if (totalAccum < 10000000) { authSign = "幕僚長 (總工程司/直屬)"; authFloor = "幕僚長"; authLeader = "請購單位處長"; needReview = true; }
-    else if (totalAccum < 20000000) { authSign = "副總經理"; authFloor = "副總經理"; authLeader = "幕僚長"; needReview = true; }
-    else { authSign = "分公司總經理"; authFloor = "分公司總經理"; authLeader = "副總經理"; needReview = true; }
-
-    const authAccept = getAuthMatrix(modType, totalAccum).authAccept;
-    document.getElementById('resReviewNotice').innerText = c2 > 0 ? (needReview ? `需召開 (召集人:${authLeader})` : "免召開") : "無新工項免訂底價";
+    document.getElementById('resReviewNotice').innerText = c2 > 0
+        ? (floorLvl.needReview ? `需召開 (依C2，召集人:${floorLvl.leader})` : "免召開 (C2未達150萬)")
+        : "無新工項免訂底價";
     document.getElementById('resSupervision').innerText = totalAccum >= 50000000 ? "累計金額達查核以上：報請交通部監辦/備查" : "機關主會計及政風單位會同監辦";
     document.getElementById('resNotice').innerText = noticeBadge;
 
+    setCardLink('cardScale', 'https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030058&flno=22');
+    setCardLink('cardTender', 'https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030057&flno=22');
+    setCardLink('cardAward', 'https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030057&flno=52');
+    setCardLink('cardReview', 'https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030057&flno=46');
+    setCardLink('cardSupervision', totalAccum >= 50000000
+        ? 'https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030057&flno=12'
+        : 'https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030057&flno=13');
+    setCardLink('cardNotice', totalNet >= 1500000
+        ? 'https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030057&flno=61'
+        : 'https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030057&flno=62');
+
     const chk1 = [
         { text: "先審查確認廠商無政府採購法第103條第1項停權情事（手冊第59點）" },
-        { text: "召開契約變更專案檢討會議（由一級主管或其授權人主持），逐項檢討必要性、法令、數量及責任歸屬並作成紀錄（手冊第60點）" },
+        { text: "召開契約變更專案檢討會議（由一級主管或其授權人主持），逐項檢討必要性、法令、數量及責任歸屬並作成紀錄（手冊第60點）", docs: ["契約變更前簽認會議 會議紀錄", "簽認前確認會議紀錄"] },
         { text: "計算原契約金額累計追加比率（不得逾50%）及累計金額（A+|B|+C1+C2），並取得廠商契約變更同意書" },
-        { text: "編製變更設計施工／工作預算書（含變更預算總表、明細表、單價分析表、數量計算表及變更設計圖）（手冊第61、62點）" },
-        { text: "變更設計簽呈與修正施工預算書陳報權責主管核准（最終一次修正預算書至遲應於竣工前核定）（手冊第70點）" }
+        { text: "編製變更設計施工／工作預算書（含變更預算總表、明細表、單價分析表、數量計算表及變更設計圖）（手冊第61、62點）", docs: modType === 'eng' ? ["契約變更預算書表", "工程數量計算表"] : [] },
+        { text: "變更設計簽呈與修正施工預算書陳報權責主管核准（最終一次修正預算書至遲應於竣工前核定）（手冊第70點）", docs: ["契約變更簽", "契約變更公文"] }
     ];
 
     questStages = [
         {
             title: "第 1 關：預算階段（變更檢討會議與變更預算書陳核）",
-            desc: `依手冊第59~62點辦理專案檢討會議，按累計金額 ($${formatNum(totalAccum)}) 判定核定層級、按淨增減帳 ($${formatNum(totalNet)}) 編製變更設計預算書。${modType === 'eng' ? `累計追加比率 ${addedRatio.toFixed(2)}%。` : ''}`,
-            roleLabel: "變更預算核定人 (採累計金額判定)",
-            rolePerson: authSign,
+            desc: `依手冊第59~62點辦理專案檢討會議，按累計金額 ($${formatNum(totalAccum)}) 判定公文簽核層級、按加減帳淨額 ($${formatNum(totalNet)}) 判定變更預算核定層級。${modType === 'eng' ? `累計追加比率 ${addedRatio.toFixed(2)}%。` : ''}`,
+            roleLabel: "公文簽核 / 變更預算核定人 (1140828一覽表)",
+            rolePerson: `公文簽核(累計金額)：${signLvl.approver} ｜ 變更預算(加減帳)：${budgetLvl.approver}`,
+            authSubNote: "契約變更副幕僚長權責為 150萬~未達575萬，幕僚長為 575萬~未達1,000萬。",
             notice: modType === 'eng' && !is50Pass ? "累計追加已逾50%上限，不得依採購法第22條第1項第6款辦理！" : "第一、二級工程純屬設計因素之變更設計，原則由施工預算書編製單位辦理（手冊第61點）。",
             laws: [
                 { name: "政府採購法第22條第1項第6款 (工程追加未逾50%)", url: "#" },
@@ -1802,49 +2055,54 @@ function buildModificationQuest() {
             desc: c2 > 0
                 ? `針對新增項目新單價（C2 預估 $${formatNum(c2)} 元）提送單價分析與預估底價陳核，配合議價決標並簽訂契約變更協議書。`
                 : "無新增單價工項（C2=0）免訂底價免議價，以公文核准日為基準辦理契約變更協議書簽署。",
-            roleLabel: "底價核定人",
-            rolePerson: c2 > 0 ? authFloor : "免訂底價 (無新單價工項)",
+            roleLabel: "底價核定人 (1140828一覽表，採議C2認定)",
+            rolePerson: c2 > 0 ? floorLvl.approver : "免訂底價 (C2=0，無新單價工項)",
+            authSubNote: c2 > 0
+                ? (floorLvl.needReview ? `C2 達 150 萬以上，需召開底價審議小組（召集人：${floorLvl.leader}）。` : "C2 未達 150 萬元，由請購單位處長核定底價，免召開底價審議小組。")
+                : "無新工項免召開底價審議小組。",
             notice: "新增項目尚未議定單價前，得依主辦單位核定預算單價按契約規定百分比先行估驗計價（手冊第64點）。",
             laws: [
                 { name: "政府採購法第46條 (底價訂定之原則與程序)", url: "#" },
                 { name: "政府採購法第61條 (決標公告刊登時效)", url: "#" }
             ],
             checklist: [
-                { text: c2 > 0 ? "編製新增工項(C2)單價分析表及預估底價單陳報核定，並配合議價會議" : "確認原契約工項數量增減計價無誤（免議價）" },
-                { text: "雙方簽署契約變更協議書／契約單價調整協議書，納入契約文件" }
+                { text: c2 > 0 ? "編製新增工項(C2)單價分析表及預估底價單陳報核定，並配合議價會議" : "確認原契約工項數量增減計價無誤（免議價）", docs: c2 > 0 ? (floorLvl.needReview ? ["底價審議會議資料", "底價單及底價封套", "底價分析表"] : ["底價單及底價封套", "底價分析表"]) : [] },
+                { text: "雙方簽署契約變更協議書／契約單價調整協議書，納入契約文件", docs: ["契約單價調整協議書"] }
             ]
         },
         {
             title: "第 3 關：履約階段（變更圖說施工督導與保險／保證金檢核）",
             desc: `換發修正後變更設計圖說，督導監造單位及廠商依變更後契約施工，並檢核工程保險與履約保證金額度及有效期限（手冊第65點）。`,
-            roleLabel: "履約管理主管",
-            rolePerson: authAccept,
+            roleLabel: "分段查驗核派 / 請款核定主管 (1140828一覽表)",
+            rolePerson: `分段查驗：${authAccept} ｜ 請款核定：請購單位處長`,
+            authSubNote: "變更後採購金額若超過原等級，應以變更後金額之工程等級辦理各項手續（手冊第7點）。",
             notice: "辦理變更設計應確實檢核保險與履約保證金額度及有效期限是否符合契約規定（手冊第65點）。",
             laws: [
                 { name: "採購契約要項第20條至第24條 (契約變更作業)", url: "#" },
                 { name: "政府採購法第70條之1 (職業安全衛生管理)", url: "#" }
             ],
             checklist: [
-                { text: "換發變更後施工圖說，督導現場依變更圖說施作與查證" },
-                { text: "檢核工程保險單與履約保證金額度及有效期限（必要時辦理展延或補足）" },
-                { text: "更新工程資訊管理系統與工程會標案管理系統之變更金額與工期" }
+                { text: "換發變更後施工圖說，督導現場依變更圖說施作與查證", docs: modType === 'eng' ? ["施工查證紀錄表", "監造(日)報表"] : [] },
+                { text: "檢核工程保險單與履約保證金額度及有效期限（必要時辦理展延或補足）", docs: modType === 'eng' ? ["營造綜合保險審查表(103.04.18)", "保險便簽範例"] : ["保險便簽範例"] },
+                { text: "更新工程資訊管理系統與工程會標案管理系統之變更金額與工期", docs: modType === 'eng' ? ["工程施工執行情形資料表"] : [] }
             ]
         },
         {
             title: "第 4 關：驗收階段（依變更圖說驗收、結算與決算登帳）",
             desc: `依核定之變更設計圖說及修正契約辦理竣工確認與驗收，彙整歷次加減帳編製結算明細表，於15日內填發結算驗收證明書並完成決算及財產登帳。`,
-            roleLabel: "驗收核派 / 決算書核准主管",
+            roleLabel: "驗收核派 / 決算書核准主管 (1140828一覽表)",
             rolePerson: authAccept,
+            authSubNote: "決算書核准層級比照分段查驗及驗收核派層級辦理。",
             notice: "如因履約爭議致驗收後3個月內無法結算，得依手冊第86點以暫估工程款辦理財產暫行入帳。",
             laws: [
                 { name: "政府採購法第71條至第73條 (驗收與結算證明)", url: "#" },
                 { name: "採購契約變更或加減價核准監辦備查規定一覽表", url: "#" }
             ],
             checklist: [
-                { text: "收到竣工通知7日內會同監造及廠商依變更後圖說辦理竣工確認" },
-                { text: "辦理初驗／正式驗收並編製含歷次變更加減清冊之結算明細表" },
-                { text: "15日內填發結算驗收證明書，30日內完成 SAP 採購決算及財產登帳" },
-                { text: "竣工後3個月內上傳變更後竣工圖電子檔至工程資訊管理系統" }
+                { text: "收到竣工通知7日內會同監造及廠商依變更後圖說辦理竣工確認", docs: modType === 'eng' ? ["竣工確認紀錄(1份)", "竣工報告(1式5份)"] : [] },
+                { text: "辦理初驗／正式驗收並編製含歷次變更加減清冊之結算明細表", docs: ["驗收通知單(1份)", "驗收(初驗)紀錄(1份)", "結算明細表(1式5份)"] },
+                { text: "15日內填發結算驗收證明書，30日內完成 SAP 採購決算及財產登帳", docs: ["結算驗收證明書(1式5份)", "延後決算簽"] },
+                { text: "竣工後3個月內上傳變更後竣工圖電子檔至工程資訊管理系統", docs: modType === 'eng' ? ["竣工圖目錄圖籤(A1或A3)", "竣工圖內頁圖籤(A1或A3)"] : [] }
             ]
         }
     ];
@@ -1865,6 +2123,18 @@ function renderStepper() {
     });
 }
 
+function createLawLinkEl(name, url, isInternal) {
+    const a = document.createElement('a');
+    a.className = isInternal ? "law-link-item internal" : "law-link-item";
+    a.href = (url && url !== "#") ? url : getLawUrl(name);
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    const icon = isInternal ? "📘" : "📖";
+    const tagColor = isInternal ? "var(--secondary)" : "var(--purple)";
+    a.innerHTML = `<span>${icon} ${name}</span><span style="font-size:0.75rem; color:${tagColor}; white-space:nowrap;">查看 ↗</span>`;
+    return a;
+}
+
 function renderCurrentStage() {
     if (currentStepIdx >= questStages.length) currentStepIdx = questStages.length - 1;
     const stage = questStages[currentStepIdx];
@@ -1875,46 +2145,133 @@ function renderCurrentStage() {
     document.getElementById('missionDesc').innerText = stage.desc;
     document.getElementById('authRoleLabel').innerText = stage.roleLabel;
     document.getElementById('authPerson').innerText = stage.rolePerson;
+    document.getElementById('authSubNote').innerText = stage.authSubNote || "";
     document.getElementById('extraNoticeBox').innerText = stage.notice ? `⚠️ 提醒：${stage.notice}` : "";
-
-    // 左側法規依據與作業要點 (整合全國法規資料庫單一條文 + Excel 法規)
-    const excelLaws = fileDB.filter(f => f.st === currentStepIdx + 1 && f.isLaw && f.cond(ctx));
-    const allLaws = [...(stage.laws || []), ...excelLaws.map(l => ({ name: l.name, url: l.url }))];
 
     const lawContainer = document.getElementById('lawLinkContainer');
     lawContainer.innerHTML = "";
-    if (allLaws.length > 0) {
-        allLaws.forEach((law) => {
-            const finalUrl = (law.url && law.url !== "#") ? law.url : getLawUrl(law.name);
-            const lawLink = document.createElement('a');
-            lawLink.className = "law-link-item";
-            lawLink.href = finalUrl;
-            lawLink.target = "_blank";
-            lawLink.rel = "noopener noreferrer";
-            lawLink.innerHTML = `<span>📖 ${law.name}</span><span style="font-size:0.75rem; color:var(--purple); white-space:nowrap;">查看 ↗</span>`;
-            lawContainer.appendChild(lawLink);
+
+    const extHeader = document.createElement('div');
+    extHeader.className = "law-group-header";
+    extHeader.innerText = "一、法規（政府採購法及相關法令）";
+    lawContainer.appendChild(extHeader);
+
+    const extList = document.createElement('div');
+    extList.className = "law-link-list";
+    if (stage.laws && stage.laws.length > 0) {
+        stage.laws.forEach(law => {
+            extList.appendChild(createLawLinkEl(law.name, law.url, false));
         });
     } else {
-        lawContainer.innerHTML = `<div style="font-size:0.82rem; color:var(--text-muted);">本關依政府採購法及工程處理作業參考手冊辦理。</div>`;
+        extList.innerHTML = `<div style="font-size:0.82rem; color:var(--text-muted);">本關依政府採購法通案規定辦理。</div>`;
+    }
+    lawContainer.appendChild(extList);
+
+    const internalRules = fileDB.filter(f => f.st === currentStepIdx + 1 && f.isLaw && f.cond(ctx));
+    const intHeader = document.createElement('div');
+    intHeader.className = "law-group-header";
+    intHeader.innerText = "二、公司內規（港務公司／分公司作業規定）";
+    lawContainer.appendChild(intHeader);
+
+    if (internalRules.length > 0) {
+        if (currentStepIdx === 2) {
+            const engRules = internalRules.filter(r => r.internalGroup === 'eng');
+            const oshRules = internalRules.filter(r => r.internalGroup === 'osh');
+            const otherRules = internalRules.filter(r => r.internalGroup !== 'eng' && r.internalGroup !== 'osh');
+
+            if (engRules.length > 0) {
+                const subEng = document.createElement('div');
+                subEng.className = "law-subgroup-header";
+                subEng.innerText = "🏗️ 工程類內規";
+                lawContainer.appendChild(subEng);
+                const listEng = document.createElement('div');
+                listEng.className = "law-link-list";
+                engRules.forEach(r => listEng.appendChild(createLawLinkEl(r.name, r.url, true)));
+                lawContainer.appendChild(listEng);
+            }
+
+            if (oshRules.length > 0) {
+                const subOsh = document.createElement('div');
+                subOsh.className = "law-subgroup-header";
+                subOsh.innerText = "🦺 職安衛類內規";
+                lawContainer.appendChild(subOsh);
+                const listOsh = document.createElement('div');
+                listOsh.className = "law-link-list";
+                oshRules.forEach(r => listOsh.appendChild(createLawLinkEl(r.name, r.url, true)));
+                lawContainer.appendChild(listOsh);
+            }
+
+            if (otherRules.length > 0) {
+                const listOther = document.createElement('div');
+                listOther.className = "law-link-list";
+                listOther.style.marginTop = "0.4rem";
+                otherRules.forEach(r => listOther.appendChild(createLawLinkEl(r.name, r.url, true)));
+                lawContainer.appendChild(listOther);
+            }
+        } else {
+            const intList = document.createElement('div');
+            intList.className = "law-link-list";
+            internalRules.forEach(r => intList.appendChild(createLawLinkEl(r.name, r.url, true)));
+            lawContainer.appendChild(intList);
+        }
+    } else {
+        const emptyDiv = document.createElement('div');
+        emptyDiv.style.cssText = "font-size:0.82rem; color:var(--text-muted); padding:0.2rem 0;";
+        emptyDiv.innerText = "本關依臺灣港務股份有限公司工程處理作業參考手冊辦理。";
+        lawContainer.appendChild(emptyDiv);
     }
 
-    // 右側 Checklist (純核取清單，無點擊連結)
     const chkContainer = document.getElementById('questChecklist');
     chkContainer.innerHTML = "";
+    const checklistFileNames = new Set();
     stage.checklist.forEach((item, cIdx) => {
         const itemContainer = document.createElement('div');
         itemContainer.className = "check-item-container";
-        itemContainer.innerHTML = `
-            <label class="check-item-left">
-                <input type="checkbox" id="chk_${currentStepIdx}_${cIdx}" onchange="checkPassCondition()">
-                <span class="check-text">${item.text}</span>
-            </label>
+
+        const labelEl = document.createElement('label');
+        labelEl.className = "check-item-left";
+        labelEl.innerHTML = `
+            <input type="checkbox" id="chk_${currentStepIdx}_${cIdx}" onchange="checkPassCondition()">
+            <span class="check-text">${item.text}</span>
         `;
+        itemContainer.appendChild(labelEl);
+
+        if (item.docs && item.docs.length > 0) {
+            const validDocs = item.docs
+                .map(docName => ({ name: docName, url: findFileUrl(docName) }))
+                .filter(d => d.url !== null);
+
+            if (validDocs.length > 0) {
+                const docWrap = document.createElement('div');
+                docWrap.className = "check-doc-links";
+                validDocs.forEach(d => {
+                    checklistFileNames.add(d.name);
+                    const a = document.createElement('a');
+                    a.className = "check-doc-pill";
+                    a.href = d.url;
+                    a.target = "_blank";
+                    a.rel = "noopener noreferrer";
+                    a.innerText = `📄 ${d.name} ↗`;
+                    docWrap.appendChild(a);
+                });
+                itemContainer.appendChild(docWrap);
+            }
+        }
+
         chkContainer.appendChild(itemContainer);
     });
 
-    // 右下方檔案總表 (依類別群組 + 條件動態過濾)
     const excelDocs = fileDB.filter(f => f.st === currentStepIdx + 1 && !f.isLaw && f.cond(ctx));
+    const existingDocNames = new Set(excelDocs.map(f => f.name));
+    checklistFileNames.forEach(docName => {
+        if (!existingDocNames.has(docName)) {
+            const found = fileDB.find(f => f.name === docName && !f.isLaw) || fileDB.find(f => f.name === docName);
+            if (found) {
+                excelDocs.push(found);
+                existingDocNames.add(docName);
+            }
+        }
+    });
     const fileContainer = document.getElementById('fileLinkContainer');
     fileContainer.innerHTML = "";
 
